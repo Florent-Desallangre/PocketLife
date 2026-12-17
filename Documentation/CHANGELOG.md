@@ -13,3 +13,4 @@
 - URP et Test Framework alignés sur les versions intégrées à l'éditeur : 17.3.0 et 1.6.0.
 - Scènes Bootstrap et Neighborhood, personnage placeholder, caméra troisième personne et contrôles tactiles.
 - Tests EditMode de la locomotion et du pitch, test PlayMode de déplacement.
+- Matériaux URP alignés sur la version 10 attendue par l'éditeur 6000.3. Les trois matériaux du quartier n'ont pas changé d'apparence.

@@ -78,6 +78,11 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - `Blender --version` confirme `Blender 5.2.6 LTS`, branche `blender-v5.2-release`.
 - Blender 5.3 n'est pas installé.
 
+## 2026-12-17 — Version des matériaux URP
+
+- Le modèle de projet enregistrait `m_LastMaterialVersion: 9`. L'URP intégré à Unity 6000.3 a dix étapes de mise à niveau, donc l'éditeur affiche la fenêtre « URP Material upgrade » à l'ouverture.
+- L'étape 10 ne concerne que l'émission. Les matériaux du quartier ont le drapeau « emission noire », donc leur fichier ne change pas. Seul `ProjectSettings/URPProjectSettings.asset` passe à la version 10, ce qui empêche la fenêtre de revenir.
+
 ## 2026-12-17 — Prototype de déplacement
 
 - La scène d'exemple du modèle n'est plus dans les Build Settings. L'entrée est Bootstrap, qui charge Neighborhood.
