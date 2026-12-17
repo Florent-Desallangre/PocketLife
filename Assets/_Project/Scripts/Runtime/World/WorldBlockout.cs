@@ -296,14 +296,20 @@ namespace LifeSimulation.World
 
         static void BuildProps(Transform parent, PropRule[] props, Material material)
         {
-            if (props == null)
+            if (props == null || !HasLamp(props))
             {
                 return;
             }
 
+            var bulbMaterial = StreetLampGlow.CreateMaterial();
+            var bankObject = new GameObject("StreetLamps");
+            bankObject.transform.SetParent(parent, false);
+            bankObject.AddComponent<StreetLampBank>().Bind(bulbMaterial);
+            MarkTransient(bankObject);
+
             foreach (var prop in props)
             {
-                if (prop.spacing <= 0f)
+                if (prop.kind != "lamp" || prop.spacing <= 0f)
                 {
                     continue;
                 }
@@ -318,8 +324,30 @@ namespace LifeSimulation.World
                     RemoveCollider(lamp);
                     Paint(lamp, material);
                     MarkTransient(lamp);
+
+                    var bulb = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    bulb.name = prop.id + "_bulb";
+                    bulb.transform.SetParent(parent, false);
+                    bulb.transform.position = new Vector3(x, 2.78f, prop.z);
+                    bulb.transform.localScale = new Vector3(0.36f, 0.36f, 0.36f);
+                    RemoveCollider(bulb);
+                    Paint(bulb, bulbMaterial);
+                    MarkTransient(bulb);
                 }
             }
+        }
+
+        static bool HasLamp(PropRule[] props)
+        {
+            foreach (var prop in props)
+            {
+                if (prop != null && prop.kind == "lamp" && prop.spacing > 0f)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         static void BuildNpcs(Transform parent, WorldDefinition world, Material material)
@@ -350,6 +378,7 @@ namespace LifeSimulation.World
                 var body = ChibiAvatar.Create(parent, npc.id, material, new Vector3(home.spawnX + slot * 1.3f, 0f, home.spawnZ));
                 var presence = body.AddComponent<NpcPresence>();
                 presence.NpcId = npc.id;
+                presence.DisplayName = string.IsNullOrEmpty(npc.displayName) ? npc.profile : npc.displayName;
                 presence.Profile = npc.profile;
                 MarkTransient(body);
             }
@@ -405,6 +434,17 @@ namespace LifeSimulation.World
             var pickup = coin.AddComponent<CoinPickup>();
             pickup.PickupId = "coin_yard";
             MarkTransient(coin);
+
+            var parkCoin = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            parkCoin.name = "coin_park";
+            parkCoin.transform.SetParent(parent, false);
+            parkCoin.transform.position = new Vector3(1004f, 0.16f, 1072f);
+            parkCoin.transform.localScale = new Vector3(0.42f, 0.05f, 0.42f);
+            RemoveCollider(parkCoin);
+            Paint(parkCoin, MaterialOf(new Color(0.93f, 0.78f, 0.28f)));
+            var parkPickup = parkCoin.AddComponent<CoinPickup>();
+            parkPickup.PickupId = "coin_park";
+            MarkTransient(parkCoin);
         }
 
         static void PlaceBush(Transform parent, Vector3 position, Material leaf)

@@ -40,6 +40,7 @@ namespace LifeSimulation.Tests
             Assert.AreEqual(60f, park.sizeX);
 
             Assert.AreEqual(12, world.npcs.Length);
+            Assert.AreEqual("Camille Moreau", world.npcs[0].displayName);
             Assert.IsTrue(DoorRange.Contains(new Vector3(house.spawnX, 0f, house.spawnZ), house.entryX, house.entryZ, world.interactionRadii.door));
             Assert.IsFalse(DoorRange.Contains(new Vector3(house.x, 0f, house.z), house.entryX, house.entryZ, world.interactionRadii.door));
         }

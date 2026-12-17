@@ -1,4 +1,6 @@
+using System.Text;
 using LifeSimulation.Simulation;
+using LifeSimulation.World;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,6 +16,9 @@ namespace LifeSimulation.UI
         Text speedLabel;
         Text coinsLabel;
         Text speechLabel;
+        Text neighborLabel;
+        GameObject neighborPanel;
+        bool neighborsOpen;
         float speechUntil;
         Rect lastSafeArea;
 
@@ -24,6 +29,8 @@ namespace LifeSimulation.UI
             timeLabel = CreateTimeLabel(safeArea);
             CreateSpeedButton(safeArea);
             CreateSaveButton(safeArea);
+            CreateNeighborsButton(safeArea);
+            neighborPanel = CreateNeighborPanel(safeArea);
             needsLabel = CreateNeedsLabel(safeArea);
             coinsLabel = CreateCoinsLabel(safeArea);
             speechLabel = CreateSpeechLabel(safeArea);
@@ -82,6 +89,11 @@ namespace LifeSimulation.UI
                 speechLabel.text = "";
                 speechUntil = 0f;
             }
+
+            if (neighborsOpen)
+            {
+                RefreshNeighbors();
+            }
         }
 
         public void ShowSpeech(string line)
@@ -104,6 +116,50 @@ namespace LifeSimulation.UI
 
             simulation.SaveManual();
             ShowSpeech("Partie sauvée.");
+        }
+
+        void ToggleNeighbors()
+        {
+            neighborsOpen = !neighborsOpen;
+            if (neighborPanel != null)
+            {
+                neighborPanel.SetActive(neighborsOpen);
+            }
+
+            if (neighborsOpen)
+            {
+                RefreshNeighbors();
+            }
+        }
+
+        void RefreshNeighbors()
+        {
+            if (neighborLabel == null || simulation == null || simulation.Relations == null)
+            {
+                return;
+            }
+
+            var people = FindObjectsByType<NpcPresence>(FindObjectsSortMode.None);
+            System.Array.Sort(people, (left, right) => string.Compare(left.DisplayName, right.DisplayName, System.StringComparison.CurrentCulture));
+            var builder = new StringBuilder();
+            foreach (var npc in people)
+            {
+                if (npc == null)
+                {
+                    continue;
+                }
+
+                if (builder.Length > 0)
+                {
+                    builder.Append('\n');
+                }
+
+                builder.Append(npc.DisplayName);
+                builder.Append("   ");
+                builder.Append(Relations.Level(simulation.Relations.Affinity(npc.NpcId)));
+            }
+
+            neighborLabel.text = builder.Length == 0 ? "Personne dans le quartier." : builder.ToString();
         }
 
         void CycleSpeed()
@@ -236,6 +292,71 @@ namespace LifeSimulation.UI
             label.color = Color.white;
             label.raycastTarget = false;
             label.text = "Sauver";
+        }
+
+        void CreateNeighborsButton(RectTransform parent)
+        {
+            var buttonObject = new GameObject("Neighbors", typeof(RectTransform), typeof(Image), typeof(Button));
+            var rect = buttonObject.GetComponent<RectTransform>();
+            rect.SetParent(parent, false);
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2(456f, -104f);
+            rect.sizeDelta = new Vector2(200f, 64f);
+
+            var image = buttonObject.GetComponent<Image>();
+            image.sprite = WhiteSprite();
+            image.color = new Color(0.16f, 0.2f, 0.24f, 0.82f);
+            buttonObject.GetComponent<Button>().onClick.AddListener(ToggleNeighbors);
+
+            var labelObject = new GameObject("Label", typeof(RectTransform));
+            var labelRect = labelObject.GetComponent<RectTransform>();
+            labelRect.SetParent(rect, false);
+            labelRect.anchorMin = Vector2.zero;
+            labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = Vector2.zero;
+            labelRect.offsetMax = Vector2.zero;
+
+            var label = labelObject.AddComponent<Text>();
+            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.fontSize = 32;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.color = Color.white;
+            label.raycastTarget = false;
+            label.text = "Voisins";
+        }
+
+        GameObject CreateNeighborPanel(RectTransform parent)
+        {
+            var panelObject = new GameObject("NeighborPanel", typeof(RectTransform), typeof(Image));
+            var rect = panelObject.GetComponent<RectTransform>();
+            rect.SetParent(parent, false);
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2(28f, -310f);
+            rect.sizeDelta = new Vector2(560f, 520f);
+            var image = panelObject.GetComponent<Image>();
+            image.sprite = WhiteSprite();
+            image.color = new Color(0.1f, 0.12f, 0.16f, 0.88f);
+
+            var labelObject = new GameObject("Names", typeof(RectTransform));
+            var labelRect = labelObject.GetComponent<RectTransform>();
+            labelRect.SetParent(rect, false);
+            labelRect.anchorMin = Vector2.zero;
+            labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = new Vector2(18f, 16f);
+            labelRect.offsetMax = new Vector2(-18f, -16f);
+
+            neighborLabel = labelObject.AddComponent<Text>();
+            neighborLabel.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            neighborLabel.fontSize = 28;
+            neighborLabel.alignment = TextAnchor.UpperLeft;
+            neighborLabel.color = Color.white;
+            neighborLabel.raycastTarget = false;
+            panelObject.SetActive(false);
+            return panelObject;
         }
 
         static Text CreateCoinsLabel(RectTransform parent)

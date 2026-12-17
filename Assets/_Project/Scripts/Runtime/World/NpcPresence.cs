@@ -5,6 +5,7 @@ namespace LifeSimulation.World
     public sealed class NpcPresence : MonoBehaviour
     {
         public string NpcId;
+        public string DisplayName;
         public string Profile;
 
         Vector3 restPosition;

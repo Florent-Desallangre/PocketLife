@@ -1,5 +1,6 @@
 using System.IO;
 using LifeSimulation.Simulation;
+using LifeSimulation.World;
 using NUnit.Framework;
 
 namespace LifeSimulation.Tests
@@ -38,6 +39,14 @@ namespace LifeSimulation.Tests
             Assert.AreEqual(-100f, relations.Affinity("npc_10"));
             Assert.AreEqual("Conflit", Relations.Level(-20f));
             Assert.AreEqual("Bonjour.", Dialogue.Greet("Inconnu", "Inconnu", false));
+        }
+
+        [Test]
+        public void LampsStayDarkAtNoonAndGlowAtNight()
+        {
+            Assert.AreEqual(0f, StreetLampGlow.Strength(1f));
+            Assert.Less(StreetLampGlow.Emission(1f).maxColorComponent, 0.05f);
+            Assert.Greater(StreetLampGlow.Emission(0f).maxColorComponent, 1f);
         }
 
         [Test]

@@ -843,72 +843,84 @@
     "npcs": [
       {
         "id": "npc_01",
+        "displayName": "Camille Moreau",
         "profile": "Famille Moreau",
         "home": "b_z01_house_01",
         "zone": "Z01"
       },
       {
         "id": "npc_02",
+        "displayName": "Hugo Moreau",
         "profile": "Famille Moreau",
         "home": "b_z01_house_01",
         "zone": "Z01"
       },
       {
         "id": "npc_03",
+        "displayName": "Madeleine",
         "profile": "Personne âgée",
         "home": "b_z01_house_02",
         "zone": "Z01"
       },
       {
         "id": "npc_04",
+        "displayName": "Henri",
         "profile": "Personne âgée",
         "home": "b_z01_house_02",
         "zone": "Z01"
       },
       {
         "id": "npc_05",
+        "displayName": "Lina",
         "profile": "Enfant",
         "home": "b_z01_house_01",
         "zone": "Z01"
       },
       {
         "id": "npc_06",
+        "displayName": "Tom",
         "profile": "Enfant",
         "home": "b_z01_house_01",
         "zone": "Z01"
       },
       {
         "id": "npc_07",
+        "displayName": "Inès",
         "profile": "Barista",
         "home": "b_z02_cafe",
         "zone": "Z02"
       },
       {
         "id": "npc_08",
+        "displayName": "Marc",
         "profile": "Épicier",
         "home": "b_z02_grocery_mvp",
         "zone": "Z02"
       },
       {
         "id": "npc_09",
+        "displayName": "Chloé",
         "profile": "Bibliothécaire",
         "home": "b_z02_library",
         "zone": "Z02"
       },
       {
         "id": "npc_10",
+        "displayName": "Paul",
         "profile": "Résident",
         "home": "l_z01_bus_west",
         "zone": "Z01"
       },
       {
         "id": "npc_11",
+        "displayName": "Sarah",
         "profile": "Résident",
         "home": "l_z02_bus_central",
         "zone": "Z02"
       },
       {
         "id": "npc_12",
+        "displayName": "Noah",
         "profile": "Résident",
         "home": "b_z02_cafe",
         "zone": "Z02"

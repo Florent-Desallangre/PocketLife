@@ -39,7 +39,8 @@ Dernière mise à jour : 17 décembre 2026.
 - Horloge : une minute réelle = une heure de jeu, indépendante de `timeScale`. Le quartier commence au jour 1, 08:00. Le bouton Temps en haut à gauche passe par x1, x2, x3 et Pause.
 - Besoins : faim 80 et énergie 90 au départ, affichées sous l'heure. Elles baissent avec le temps. Dans la maison, Dormir avance de 8 heures et remplit l'énergie. Manger rend 40 de faim. La lumière du soleil suit l'heure.
 - Portefeuille : 500 pièces en haut à droite. Une pièce dans le jardin en ajoute 20, une seule fois. À l'épicerie, Acheter dépense 15 pièces pour un encas.
-- Voisins : Saluer à moins de 3 m. L'affinité monte moins à chaque salut, avec un court délai. La réplique s'affiche au centre. La boîte aux lettres dit qu'elle est vide.
+- Voisins : Saluer à moins de 3 m. L'affinité monte moins à chaque salut, avec un court délai. La réplique donne le prénom. Le bouton Voisins liste les niveaux. La boîte aux lettres dit qu'elle est vide.
+- Avenue : les ampoules jaunissent quand le jour baisse. Une pièce est aussi dans le parc.
 - Sauvegarde : automatique toutes les 30 secondes, et bouton Sauver. Heure, besoins, pièces, affinités et objet ramassé reviennent au prochain Play.
 - Monde Willow Creek : le plan est dans `Assets/_Project/Resources/World/world_definition.json`. Au Play, les deux zones (résidentiel 800–1200, centre-ville 400–800) apparaissent en volumes. Le joueur apparaît devant sa maison, au point (920, 1015.53). La maison fait 5,75 m de large, cinq largeurs de personnage. Un chemin mène à l'avenue, avec des arbres le long de la rue et dans le parc. Le bouton Entrer (touche E) ouvre une pièce avec un lit, une table, un tapis et une fenêtre ; Sortir ramène devant la porte.
 - Pour essayer : ouvrir le projet et lancer la scène Bootstrap.

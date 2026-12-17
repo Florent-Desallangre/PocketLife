@@ -90,6 +90,7 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - Le portefeuille commence à 500 pièces, affiché en haut à droite. Une pièce au bord du chemin en donne 20, une seule fois. L'épicerie vend un encas à 15 pièces, qui rend 40 de faim. Un achat qui passerait sous zéro est refusé.
 - La partie s'écrit en JSON, d'abord dans un fichier temporaire, puis à la place de l'enregistrement. Autosave toutes les 30 secondes, et bouton Sauver pour la copie manuelle. Au chargement, le fichier le plus récent gagne. Un JSON illisible est mis de côté.
 - Les boîtes aux lettres se regardent. Elles sont vides. Les voisins oscillent légèrement sur place.
+- Chaque voisin a un prénom. Le bouton Voisins liste le niveau d'affinité. Les ampoules de l'avenue s'allument quand le jour baisse, sans lumière temps réel supplémentaire. Une seconde pièce est dans le parc.
 
 ## 2026-12-17 — Végétation du quartier
 

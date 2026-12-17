@@ -235,6 +235,7 @@ namespace LifeSimulation.World
     public sealed class Npc
     {
         public string id;
+        public string displayName;
         public string profile;
         public string home;
         public string zone;

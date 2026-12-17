@@ -194,7 +194,8 @@ namespace LifeSimulation.UI
                 var result = simulation.Greet(greetTarget.NpcId, greetTarget.Profile);
                 if (hud != null)
                 {
-                    hud.ShowSpeech(result.Line + "\n" + result.Level);
+                    var who = string.IsNullOrEmpty(greetTarget.DisplayName) ? greetTarget.Profile : greetTarget.DisplayName;
+                    hud.ShowSpeech(who + "\n" + result.Line + "\n" + result.Level);
                 }
             }
             else if (choice == 9 && simulation != null && hud != null)
