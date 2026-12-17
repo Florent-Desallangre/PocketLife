@@ -6,7 +6,15 @@ namespace LifeSimulation.World
 {
     public static class StreetLampGlow
     {
-        static readonly List<Material> tracked = new List<Material>();
+        struct Glow
+        {
+            public Material Material;
+            public Color DayColor;
+        }
+
+        static readonly List<Glow> tracked = new List<Glow>();
+        static readonly Color LampDay = new Color(0.22f, 0.24f, 0.28f);
+        public static readonly Color WindowDay = new Color(0.65f, 0.8f, 0.92f);
 
         public static void Reset()
         {
@@ -23,7 +31,7 @@ namespace LifeSimulation.World
             return new Color(1f, 0.72f, 0.28f) * (Strength(day) * 2.4f);
         }
 
-        public static void Apply(Material material, float day)
+        public static void Apply(Material material, float day, Color dayColor)
         {
             if (material == null)
             {
@@ -31,7 +39,7 @@ namespace LifeSimulation.World
             }
 
             var strength = Strength(day);
-            material.color = Color.Lerp(new Color(0.22f, 0.24f, 0.28f), new Color(1f, 0.9f, 0.55f), strength);
+            material.color = Color.Lerp(dayColor, new Color(1f, 0.9f, 0.55f), strength);
             material.SetColor("_EmissionColor", Emission(day));
         }
 
@@ -39,24 +47,30 @@ namespace LifeSimulation.World
         {
             for (var index = tracked.Count - 1; index >= 0; index--)
             {
-                if (tracked[index] == null)
+                var glow = tracked[index];
+                if (glow.Material == null)
                 {
                     tracked.RemoveAt(index);
                     continue;
                 }
 
-                Apply(tracked[index], day);
+                Apply(glow.Material, day, glow.DayColor);
             }
         }
 
         public static Material CreateMaterial()
         {
+            return CreateMaterial(LampDay);
+        }
+
+        public static Material CreateMaterial(Color dayColor)
+        {
             var shader = Shader.Find("Universal Render Pipeline/Lit");
             var material = new Material(shader);
             material.EnableKeyword("_EMISSION");
             material.hideFlags = HideFlags.DontSave;
-            Apply(material, 1f);
-            tracked.Add(material);
+            Apply(material, 1f, dayColor);
+            tracked.Add(new Glow { Material = material, DayColor = dayColor });
             return material;
         }
     }

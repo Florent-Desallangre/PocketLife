@@ -190,7 +190,7 @@ namespace LifeSimulation.World
 
                     if (place.id.Contains("player_house"))
                     {
-                        var glow = StreetLampGlow.CreateMaterial();
+                        var glow = StreetLampGlow.CreateMaterial(StreetLampGlow.WindowDay);
                         PlaceFacadeWindow(parent, place.id + "_window_east", new Vector3(place.x + 1.7f, 1.7f, place.entryZ - 0.12f), glow);
                         PlaceFacadeWindow(parent, place.id + "_window_west", new Vector3(place.x - 1.7f, 1.7f, place.entryZ - 0.12f), glow);
                     }
