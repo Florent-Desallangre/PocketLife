@@ -1,6 +1,8 @@
 # Guide de build
 
-Les builds ne sont pas encore produits. Les sorties iront dans `Builds/Android` et `Builds/iOS`, dossiers ignorés par Git. Ne jamais committer un keystore ni son mot de passe.
+Les sorties vont dans `Builds/Android` et `Builds/iOS`, dossiers ignorés par Git. Ne jamais committer un keystore ni son mot de passe.
+
+Le 17 décembre 2026, un APK Development ARM64 a été produit : `Builds/Android/LifeSimulation-dev.apk` (85 Mo). Il est installé sur l'ASUS ROG Phone `ASUS_I005DA` (Android 11, arm64). Le journal du build est `Builds/Android/unity-build.log`. La commande de menu est `Life Simulation/Build Android Development`. La signature est celle de debug, pas un keystore de publication.
 
 ## Éditeur
 

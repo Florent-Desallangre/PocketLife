@@ -83,6 +83,13 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - Le modèle de projet enregistrait `m_LastMaterialVersion: 9`. L'URP intégré à Unity 6000.3 a dix étapes de mise à niveau, donc l'éditeur affiche la fenêtre « URP Material upgrade » à l'ouverture.
 - L'étape 10 ne concerne que l'émission. Les matériaux du quartier ont le drapeau « emission noire », donc leur fichier ne change pas. Seul `ProjectSettings/URPProjectSettings.asset` passe à la version 10, ce qui empêche la fenêtre de revenir.
 
+## 2026-12-17 — Premier build Android
+
+- Build Development, ARM64, IL2CPP, signature debug. Pas d'AAB et pas de keystore de publication.
+- L'APK est `Builds/Android/LifeSimulation-dev.apk`. Il reste hors de Git.
+- L'activité lancée est `com.unity3d.player.UnityPlayerGameActivity`.
+- Le build a écrit le batching statique Android et complété les overrides du profil de volume URP, pour éviter l'avertissement au prochain build.
+
 ## 2026-12-17 — Horloge, jour/nuit, faim et énergie
 
 - Le build Android reste bloqué : pas de téléphone, l'éditeur tient le projet. La suite indépendante est l'horloge du document maître, puis les deux besoins du MVP.

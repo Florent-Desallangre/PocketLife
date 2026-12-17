@@ -49,19 +49,18 @@ Dernière mise à jour : 17 décembre 2026.
 - `Packages/packages-lock.json` régénéré. URP 17.3.0, Cinemachine 3.1.8, Input System 1.20.2, AI Navigation 2.0.0, Test Framework 1.6.0.
 - EditMode : 6 tests passés (`/tmp/pocketlife-editmode.xml`, 17 décembre 2026).
 - PlayMode : `PlayerMovesWhenInputIsHeld` passé (`/tmp/pocketlife-playmode.xml`). Le pas de temps a été fixé à 1/30 s, parce que le mode batch enchaîne des images trop courtes pour le CharacterController.
-- Aucun build Android ou iOS n'a été produit. La caméra n'a pas été jugée sur un téléphone.
+- Build Android Development installé et lancé sur l'ASUS ROG Phone `ASUS_I005DA` (Android 11, ARM64), le 17 décembre 2026. APK : `Builds/Android/LifeSimulation-dev.apk`. L'application était au premier plan après le lancement. Les 30 FPS, le tactile et la fluidité n'ont pas encore été mesurés sur l'appareil.
 - Le module iOS est installé. Aucun export Xcode n'a encore été fait.
 
 ## À résoudre
 
-- Aucun build Android n'est encore produit. Aucun téléphone n'est branché, l'éditeur occupe le projet, et le disque n'a plus qu'environ 14 Go de libre.
-- La caméra et le tactile n'ont pas été jugés sur un appareil.
+- Le build est installé. La caméra, le tactile et les 30 FPS ne sont pas encore jugés sur l'appareil.
 - Pas encore de NavMesh ni de passage entre scènes. Les deux zones sont dans Neighborhood. Seule la maison du joueur a un intérieur, une pièce unique. Les autres portes affichent Fermé.
 
 ## Prochaine étape
 
-Build Android Development dès que l'éditeur est fermé et qu'un téléphone est branché en débogage USB. L'installation sur l'appareil reste le critère bloquant de la Phase 1. En attendant, la suite du document est le vertical slice visuel, puis les routines des trois premiers PNJ.
+Jouer quelques minutes sur le ROG Phone et noter si le déplacement, la caméra et le tactile tiennent 30 FPS. L'installation est faite. La mesure sur l'appareil reste le critère ouvert de la Phase 1.
 
 ## Intervention utilisateur
 
-Brancher un téléphone Android en débogage USB, puis fermer l'éditeur Unity le temps du build. Rien d'autre n'est demandé pour jouer dans l'éditeur.
+Garder le ROG Phone branché si un nouveau build est nécessaire. Pour rejouer tout de suite, l'application LifeSimulation est déjà installée.
