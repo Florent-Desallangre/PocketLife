@@ -43,6 +43,7 @@ Dernière mise à jour : 17 décembre 2026.
 - Avenue : les ampoules jaunissent quand le jour baisse. Une pièce est aussi dans le parc.
 - Bancs : S'asseoir rend 12 d'énergie, avec un délai. Le panneau de la place se lit. Au café, Boire coûte 20 pièces et rend 15 d'énergie.
 - Le ciel passe du bleu au bleu nuit avec l'heure. Les deux fenêtres de la façade s'allument en même temps que les réverbères.
+- La boîte aux lettres de la maison donne 25 pièces, une fois par jour de jeu. Les autres sont vides.
 - Sauvegarde : automatique toutes les 30 secondes, et bouton Sauver. Heure, besoins, pièces, affinités et objet ramassé reviennent au prochain Play.
 - Monde Willow Creek : le plan est dans `Assets/_Project/Resources/World/world_definition.json`. Au Play, les deux zones (résidentiel 800–1200, centre-ville 400–800) apparaissent en volumes. Le joueur apparaît devant sa maison, au point (920, 1015.53). La maison fait 5,75 m de large, cinq largeurs de personnage. Un chemin mène à l'avenue, avec des arbres le long de la rue et dans le parc. Le bouton Entrer (touche E) ouvre une pièce avec un lit, une table, un tapis et une fenêtre ; Sortir ramène devant la porte.
 - Pour essayer : ouvrir le projet et lancer la scène Bootstrap.
@@ -65,7 +66,7 @@ Dernière mise à jour : 17 décembre 2026.
 
 ## Prochaine étape
 
-Jouer depuis Bootstrap : saluer un voisin, ramasser la pièce du jardin, acheter un encas, puis Sauver et relancer pour vérifier que les pièces et l'affinité reviennent. Les tests EditMode de ce tour sont écrits, pas encore lancés dans Unity. La mesure des 30 FPS attend un prochain build.
+Jouer depuis Bootstrap : saluer un voisin, ouvrir le carnet, ramasser les pièces, lire la boîte, s'asseoir, acheter à l'épicerie, boire au café, accélérer jusqu'à la nuit pour voir le ciel et les fenêtres, puis Sauver et relancer. Les tests EditMode de ces tours sont écrits, pas encore lancés dans Unity. La mesure des 30 FPS attend un prochain build.
 
 ## Intervention utilisateur
 

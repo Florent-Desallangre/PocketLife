@@ -29,6 +29,7 @@ namespace LifeSimulation.UI
         NoticeBoard[] boards = System.Array.Empty<NoticeBoard>();
         NpcPresence greetTarget;
         CoinPickup coinTarget;
+        Mailbox mailTarget;
 
         void Awake()
         {
@@ -144,6 +145,7 @@ namespace LifeSimulation.UI
             var choice = 0;
             greetTarget = null;
             coinTarget = null;
+            mailTarget = null;
             Offer(player.position, new Vector3(house.entryX, 0f, house.entryZ), radius, 4, "Entrer", ref best, ref caption, ref choice);
             for (var index = 0; index < closedDoors.Count; index++)
             {
@@ -192,7 +194,8 @@ namespace LifeSimulation.UI
                     continue;
                 }
 
-                Consider(mailbox.transform.position, radius, 8, "Regarder", ref best, ref caption, ref choice, () => { });
+                var box = mailbox;
+                Consider(box.transform.position, radius, 8, "Regarder", ref best, ref caption, ref choice, () => mailTarget = box);
             }
 
             foreach (var pickup in pickups)
@@ -251,7 +254,8 @@ namespace LifeSimulation.UI
             }
             else if (choice == 8 && hud != null)
             {
-                hud.ShowSpeech("La boîte est vide.");
+                var letter = mailTarget != null && mailTarget.Household && simulation != null && simulation.CollectMail();
+                hud.ShowSpeech(letter ? "Une lettre de la mairie.\n+25 pièces" : "La boîte est vide.");
             }
             else if (choice == 7 && simulation != null && coinTarget != null && simulation.Collect(coinTarget.PickupId, CoinPickup.Value))
             {

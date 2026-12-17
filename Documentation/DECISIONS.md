@@ -94,6 +94,7 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - S'asseoir sur un banc rend 12 d'énergie, au plus une fois par quart d'heure de jeu, et seulement si l'énergie n'est pas déjà pleine. Le panneau de la place affiche « Marché le matin, sur la place. »
 - Au café, Boire coûte 20 pièces et rend 15 d'énergie. Rien n'est débité si l'énergie est déjà pleine.
 - Le ciel et la lumière ambiante suivent l'heure. Les deux fenêtres de la façade s'allument avec les réverbères.
+- La boîte aux lettres de la maison contient une lettre de 25 pièces, une fois par jour. Les autres boîtes restent vides.
 
 ## 2026-12-17 — Végétation du quartier
 

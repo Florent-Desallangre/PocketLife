@@ -307,7 +307,8 @@ namespace LifeSimulation.World
                 Paint(box, item.kind == "crossing" ? crossing : material);
                 if (item.kind == "mailbox")
                 {
-                    box.AddComponent<Mailbox>();
+                    var mailbox = box.AddComponent<Mailbox>();
+                    mailbox.Household = item.id == "int_z01_mailbox_01";
                 }
                 else if (item.kind == "bench")
                 {

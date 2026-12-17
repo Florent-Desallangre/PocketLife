@@ -28,3 +28,4 @@
 - Prénoms des voisins, carnet Voisins, ampoules de rue la nuit, pièce dans le parc.
 - Bancs : s'asseoir rend un peu d'énergie. Le panneau de la place se lit. Au café, un café coûte 20 pièces.
 - Le ciel suit l'heure. Les fenêtres de la maison s'allument la nuit.
+- La boîte de la maison donne 25 pièces, une fois par jour.

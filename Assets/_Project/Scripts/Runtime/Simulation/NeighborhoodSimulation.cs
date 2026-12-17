@@ -21,6 +21,7 @@ namespace LifeSimulation.Simulation
 
         readonly List<string> collected = new List<string>();
         float lastRestHour = -100f;
+        int lastMailDay;
         string autoPath;
         string manualPath;
         float autosaveTimer;
@@ -56,6 +57,19 @@ namespace LifeSimulation.Simulation
                 autosaveTimer = 0f;
                 Write(autoPath);
             }
+        }
+
+        public bool CollectMail()
+        {
+            if (Clock == null || Wallet == null || Clock.Day <= lastMailDay)
+            {
+                return false;
+            }
+
+            lastMailDay = Clock.Day;
+            Wallet.Receive(25);
+            Write(autoPath);
+            return true;
         }
 
         public bool Rest()
@@ -172,6 +186,7 @@ namespace LifeSimulation.Simulation
             Needs.Restore(data.hunger, data.energy);
             Wallet.Restore(data.coins);
             lastRestHour = data.lastRestHour;
+            lastMailDay = data.lastMailDay;
             Relations.Import(data.relations);
             collected.Clear();
             if (data.collected != null)
@@ -232,6 +247,7 @@ namespace LifeSimulation.Simulation
                 clockSpeed = Clock.Speed,
                 coins = Wallet.Coins,
                 lastRestHour = lastRestHour,
+                lastMailDay = lastMailDay,
                 relations = Relations.Export(),
                 collected = collected.ToArray()
             };
