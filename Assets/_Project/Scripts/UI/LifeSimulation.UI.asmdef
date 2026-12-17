@@ -3,6 +3,7 @@
     "rootNamespace": "LifeSimulation",
     "references": [
         "LifeSimulation.Runtime",
+        "Unity.InputSystem",
         "Unity.ugui"
     ],
     "includePlatforms": [],

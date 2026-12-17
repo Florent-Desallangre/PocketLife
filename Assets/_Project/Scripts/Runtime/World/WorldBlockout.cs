@@ -28,7 +28,7 @@ namespace LifeSimulation.World
             var previous = GameObject.Find(RootName);
             if (previous != null)
             {
-                DestroyObject(previous);
+                DestroyTransient(previous);
             }
 
             HidePlaceholder("Ground");
@@ -460,7 +460,7 @@ namespace LifeSimulation.World
             var collider = target.GetComponent<Collider>();
             if (collider != null)
             {
-                DestroyObject(collider);
+                DestroyTransient(collider);
             }
         }
 
@@ -469,7 +469,7 @@ namespace LifeSimulation.World
             target.hideFlags = HideFlags.DontSave;
         }
 
-        static void DestroyObject(Object target)
+        static void DestroyTransient(Object target)
         {
             if (Application.isPlaying)
             {
