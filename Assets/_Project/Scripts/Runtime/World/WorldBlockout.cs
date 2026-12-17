@@ -47,6 +47,7 @@ namespace LifeSimulation.World
 
             HidePlaceholder("Ground");
             HidePlaceholder("Block");
+            StreetLampGlow.Reset();
 
             var root = new GameObject(RootName);
             MarkTransient(root);
@@ -186,6 +187,13 @@ namespace LifeSimulation.World
                     RemoveCollider(door);
                     Paint(door, civic);
                     MarkTransient(door);
+
+                    if (place.id.Contains("player_house"))
+                    {
+                        var glow = StreetLampGlow.CreateMaterial();
+                        PlaceFacadeWindow(parent, place.id + "_window_east", new Vector3(place.x + 1.7f, 1.7f, place.entryZ - 0.12f), glow);
+                        PlaceFacadeWindow(parent, place.id + "_window_west", new Vector3(place.x - 1.7f, 1.7f, place.entryZ - 0.12f), glow);
+                    }
                 }
 
                 var step = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -197,6 +205,18 @@ namespace LifeSimulation.World
                 Paint(step, civic);
                 MarkTransient(step);
             }
+        }
+
+        static void PlaceFacadeWindow(Transform parent, string objectName, Vector3 position, Material glow)
+        {
+            var window = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            window.name = objectName;
+            window.transform.SetParent(parent, false);
+            window.transform.position = position;
+            window.transform.localScale = new Vector3(0.85f, 0.7f, 0.08f);
+            RemoveCollider(window);
+            Paint(window, glow);
+            MarkTransient(window);
         }
 
         static float StyledWallHeight(Place place)

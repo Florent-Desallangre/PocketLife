@@ -25,7 +25,14 @@ namespace LifeSimulation.Simulation
             }
 
             var sample = Daylight.Evaluate(simulation.Clock.Hour, simulation.Clock.Minute);
+            RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight = sample.Ambient;
+            var camera = Camera.main;
+            if (camera != null)
+            {
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.backgroundColor = Color.Lerp(new Color(0.03f, 0.05f, 0.1f), new Color(0.55f, 0.72f, 0.88f), sample.Day);
+            }
             if (sun == null)
             {
                 return;

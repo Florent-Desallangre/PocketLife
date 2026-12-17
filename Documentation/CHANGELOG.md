@@ -27,3 +27,4 @@
 - Saluer un voisin, ramasser une pièce, acheter un encas à l'épicerie, lire une boîte aux lettres vide. Sauvegarde automatique et bouton Sauver.
 - Prénoms des voisins, carnet Voisins, ampoules de rue la nuit, pièce dans le parc.
 - Bancs : s'asseoir rend un peu d'énergie. Le panneau de la place se lit. Au café, un café coûte 20 pièces.
+- Le ciel suit l'heure. Les fenêtres de la maison s'allument la nuit.

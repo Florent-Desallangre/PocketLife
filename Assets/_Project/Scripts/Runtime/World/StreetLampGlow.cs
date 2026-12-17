@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using LifeSimulation.Simulation;
 using UnityEngine;
 
@@ -5,6 +6,12 @@ namespace LifeSimulation.World
 {
     public static class StreetLampGlow
     {
+        static readonly List<Material> tracked = new List<Material>();
+
+        public static void Reset()
+        {
+            tracked.Clear();
+        }
         public static float Strength(float day)
         {
             var night = 1f - Mathf.Clamp01(day);
@@ -28,6 +35,20 @@ namespace LifeSimulation.World
             material.SetColor("_EmissionColor", Emission(day));
         }
 
+        public static void ApplyTracked(float day)
+        {
+            for (var index = tracked.Count - 1; index >= 0; index--)
+            {
+                if (tracked[index] == null)
+                {
+                    tracked.RemoveAt(index);
+                    continue;
+                }
+
+                Apply(tracked[index], day);
+            }
+        }
+
         public static Material CreateMaterial()
         {
             var shader = Shader.Find("Universal Render Pipeline/Lit");
@@ -35,6 +56,7 @@ namespace LifeSimulation.World
             material.EnableKeyword("_EMISSION");
             material.hideFlags = HideFlags.DontSave;
             Apply(material, 1f);
+            tracked.Add(material);
             return material;
         }
     }
@@ -67,7 +89,7 @@ namespace LifeSimulation.World
             }
 
             var sample = Daylight.Evaluate(simulation.Clock.Hour, simulation.Clock.Minute);
-            StreetLampGlow.Apply(bulb, sample.Day);
+            StreetLampGlow.ApplyTracked(sample.Day);
         }
     }
 }

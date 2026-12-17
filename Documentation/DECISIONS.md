@@ -93,6 +93,7 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - Chaque voisin a un prénom. Le bouton Voisins liste le niveau d'affinité. Les ampoules de l'avenue s'allument quand le jour baisse, sans lumière temps réel supplémentaire. Une seconde pièce est dans le parc.
 - S'asseoir sur un banc rend 12 d'énergie, au plus une fois par quart d'heure de jeu, et seulement si l'énergie n'est pas déjà pleine. Le panneau de la place affiche « Marché le matin, sur la place. »
 - Au café, Boire coûte 20 pièces et rend 15 d'énergie. Rien n'est débité si l'énergie est déjà pleine.
+- Le ciel et la lumière ambiante suivent l'heure. Les deux fenêtres de la façade s'allument avec les réverbères.
 
 ## 2026-12-17 — Végétation du quartier
 
