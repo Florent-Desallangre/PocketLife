@@ -20,3 +20,4 @@
 - Plan Willow Creek enregistré et posé en volumes : quartier, centre-ville, rues, maisons, mobilier et silhouettes de PNJ.
 - Caméra reculée à 18 m. Maisons basses à toit débordant, personnages ronds, décor plus épais.
 - Emprises des bâtiments ramenées au gabarit du personnage : la maison du joueur fait cinq largeurs. Sa porte ouvre une pièce, les autres entrées affichent Fermé.
+- Horloge en pause, x1, x2 et x3. La lumière suit l'heure. Faim et énergie s'affichent. Dans la maison, Dormir et Manger agissent sur ces jauges.

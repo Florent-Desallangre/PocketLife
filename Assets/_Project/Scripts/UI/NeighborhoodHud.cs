@@ -4,21 +4,25 @@ using UnityEngine.UI;
 
 namespace LifeSimulation.UI
 {
-    [DefaultExecutionOrder(-50)]
+    [DefaultExecutionOrder(40)]
     public sealed class NeighborhoodHud : MonoBehaviour
     {
-        public GameClock Clock { get; private set; }
-
+        NeighborhoodSimulation simulation;
         RectTransform safeArea;
         Text timeLabel;
+        Text needsLabel;
+        Text speedLabel;
         Rect lastSafeArea;
 
         void Awake()
         {
-            Clock = new GameClock();
+            simulation = FindFirstObjectByType<NeighborhoodSimulation>();
             safeArea = CreateSafeArea();
             timeLabel = CreateTimeLabel(safeArea);
+            CreateSpeedButton(safeArea);
+            needsLabel = CreateNeedsLabel(safeArea);
             ApplySafeArea();
+            RefreshLabels();
             if (GetComponent<HomeVisitPrompt>() == null)
             {
                 gameObject.AddComponent<HomeVisitPrompt>();
@@ -27,21 +31,51 @@ namespace LifeSimulation.UI
 
         void Update()
         {
-            if (Clock == null)
+            if (simulation == null)
             {
-                return;
+                simulation = FindFirstObjectByType<NeighborhoodSimulation>();
             }
 
-            Clock.Advance(Time.deltaTime);
-            if (timeLabel != null)
-            {
-                timeLabel.text = Clock.FormatLabel();
-            }
+            RefreshLabels();
 
             if (Screen.safeArea != lastSafeArea)
             {
                 ApplySafeArea();
             }
+        }
+
+        void RefreshLabels()
+        {
+            if (simulation == null || simulation.Clock == null)
+            {
+                return;
+            }
+
+            if (timeLabel != null)
+            {
+                timeLabel.text = simulation.Clock.FormatLabel();
+            }
+
+            if (needsLabel != null && simulation.Needs != null)
+            {
+                needsLabel.text = simulation.Needs.FormatLabel();
+            }
+
+            if (speedLabel != null)
+            {
+                speedLabel.text = "Temps  " + simulation.Clock.SpeedLabel();
+            }
+        }
+
+        void CycleSpeed()
+        {
+            if (simulation == null || simulation.Clock == null)
+            {
+                return;
+            }
+
+            simulation.Clock.CycleSpeed();
+            RefreshLabels();
         }
 
         RectTransform CreateSafeArea()
@@ -95,6 +129,74 @@ namespace LifeSimulation.UI
             shadow.effectDistance = new Vector2(2f, -2f);
 
             return label;
+        }
+
+        void CreateSpeedButton(RectTransform parent)
+        {
+            var buttonObject = new GameObject("TimeSpeed", typeof(RectTransform), typeof(Image), typeof(Button));
+            var rect = buttonObject.GetComponent<RectTransform>();
+            rect.SetParent(parent, false);
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2(28f, -104f);
+            rect.sizeDelta = new Vector2(220f, 64f);
+
+            var image = buttonObject.GetComponent<Image>();
+            image.sprite = WhiteSprite();
+            image.color = new Color(0.16f, 0.2f, 0.24f, 0.82f);
+
+            var button = buttonObject.GetComponent<Button>();
+            button.onClick.AddListener(CycleSpeed);
+
+            var labelObject = new GameObject("Label", typeof(RectTransform));
+            var labelRect = labelObject.GetComponent<RectTransform>();
+            labelRect.SetParent(rect, false);
+            labelRect.anchorMin = Vector2.zero;
+            labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = Vector2.zero;
+            labelRect.offsetMax = Vector2.zero;
+
+            speedLabel = labelObject.AddComponent<Text>();
+            speedLabel.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            speedLabel.fontSize = 32;
+            speedLabel.alignment = TextAnchor.MiddleCenter;
+            speedLabel.color = Color.white;
+            speedLabel.raycastTarget = false;
+            speedLabel.text = "Temps  x1";
+        }
+
+        static Text CreateNeedsLabel(RectTransform parent)
+        {
+            var labelObject = new GameObject("NeedsLabel", typeof(RectTransform));
+            var rect = labelObject.GetComponent<RectTransform>();
+            rect.SetParent(parent, false);
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2(28f, -180f);
+            rect.sizeDelta = new Vector2(520f, 110f);
+
+            var label = labelObject.AddComponent<Text>();
+            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.fontSize = 32;
+            label.alignment = TextAnchor.UpperLeft;
+            label.color = Color.white;
+            label.raycastTarget = false;
+            label.text = new Needs().FormatLabel();
+
+            var shadow = labelObject.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0f, 0f, 0f, 0.8f);
+            shadow.effectDistance = new Vector2(2f, -2f);
+            return label;
+        }
+
+        static Sprite WhiteSprite()
+        {
+            var texture = new Texture2D(1, 1);
+            texture.SetPixel(0, 0, Color.white);
+            texture.Apply();
+            return Sprite.Create(texture, new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f));
         }
 
         void ApplySafeArea()

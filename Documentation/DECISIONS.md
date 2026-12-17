@@ -83,6 +83,14 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - Le modèle de projet enregistrait `m_LastMaterialVersion: 9`. L'URP intégré à Unity 6000.3 a dix étapes de mise à niveau, donc l'éditeur affiche la fenêtre « URP Material upgrade » à l'ouverture.
 - L'étape 10 ne concerne que l'émission. Les matériaux du quartier ont le drapeau « emission noire », donc leur fichier ne change pas. Seul `ProjectSettings/URPProjectSettings.asset` passe à la version 10, ce qui empêche la fenêtre de revenir.
 
+## 2026-12-17 — Horloge, jour/nuit, faim et énergie
+
+- Le build Android reste bloqué : pas de téléphone, l'éditeur tient le projet. La suite indépendante est l'horloge du document maître, puis les deux besoins du MVP.
+- L'horloge avance avec `Time.unscaledDeltaTime`. Le bouton Temps passe par x1, x2, x3 et Pause. Pause fige l'heure et les besoins. Le personnage continue de marcher.
+- À 8:00 la lumière reste celle du matin. Elle baisse vers le soir et reste faible la nuit. Une seule lumière directionnelle, celle déjà nommée Sun.
+- Faim de départ 80, énergie 90, sur 100. La faim perd 4 points par heure de jeu, l'énergie 5, et 11 en courant. Un repas rend 40 de faim. Dormir avance de 8 heures, remplit l'énergie et laisse la faim baisser pendant ce sommeil. En dessous de 25, le libellé ajoute « basse ». Aucune jauge ne passe sous 0 ni au-dessus de 100, et aucune ne tue le personnage.
+- Dans la maison, le lit propose Dormir et la table propose Manger, à 1,8 m. La porte reste Sortir à 2,2 m. L'action la plus proche l'emporte.
+
 ## 2026-12-17 — Emprises au gabarit du personnage
 
 - Le personnage mesure 1,15 m de large. La maison du joueur fait 5,75 m, soit cinq largeurs de personnage, le rapport visé pour une maison d'Animal Crossing.

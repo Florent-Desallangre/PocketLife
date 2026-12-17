@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using LifeSimulation.Simulation;
 using LifeSimulation.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -18,6 +19,7 @@ namespace LifeSimulation.UI
         GameObject buttonObject;
         Text label;
         Transform player;
+        NeighborhoodSimulation simulation;
 
         void Awake()
         {
@@ -86,15 +88,35 @@ namespace LifeSimulation.UI
             var activate = pressed || (keyboard != null && keyboard.eKey.wasPressedThisFrame);
             pressed = false;
 
+            if (simulation == null)
+            {
+                simulation = FindFirstObjectByType<NeighborhoodSimulation>();
+            }
+
             if (inside)
             {
-                var exit = PlayerHome.ExitPoint;
-                var nearExit = DoorRange.Contains(player.position, exit.x, exit.z, radius);
-                Show(nearExit, "Sortir");
-                if (nearExit && activate)
+                var best = float.PositiveInfinity;
+                var caption = "";
+                var choice = 0;
+                Offer(player.position, PlayerHome.ExitPoint, radius, 1, "Sortir", ref best, ref caption, ref choice);
+                Offer(player.position, PlayerHome.BedPoint, PlayerHome.FurnitureRadius, 2, "Dormir", ref best, ref caption, ref choice);
+                Offer(player.position, PlayerHome.MealPoint, PlayerHome.FurnitureRadius, 3, "Manger", ref best, ref caption, ref choice);
+                Show(choice != 0, caption);
+                if (choice != 0 && activate)
                 {
-                    inside = false;
-                    Teleport(new Vector3(house.spawnX, 0.2f, house.spawnZ));
+                    if (choice == 1)
+                    {
+                        inside = false;
+                        Teleport(new Vector3(house.spawnX, 0.2f, house.spawnZ));
+                    }
+                    else if (choice == 2 && simulation != null)
+                    {
+                        simulation.Sleep();
+                    }
+                    else if (choice == 3 && simulation != null)
+                    {
+                        simulation.Eat();
+                    }
                 }
 
                 return;
@@ -123,6 +145,24 @@ namespace LifeSimulation.UI
             }
 
             Show(closed, "Fermé");
+        }
+
+        static void Offer(Vector3 playerPosition, Vector3 point, float reach, int id, string name, ref float best, ref string caption, ref int choice)
+        {
+            if (!DoorRange.Contains(playerPosition, point.x, point.z, reach))
+            {
+                return;
+            }
+
+            var dx = playerPosition.x - point.x;
+            var dz = playerPosition.z - point.z;
+            var distance = dx * dx + dz * dz;
+            if (distance < best)
+            {
+                best = distance;
+                caption = name;
+                choice = id;
+            }
         }
 
         void Show(bool visible, string caption)

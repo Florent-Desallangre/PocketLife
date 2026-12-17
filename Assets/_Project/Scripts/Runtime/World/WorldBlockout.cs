@@ -1,4 +1,5 @@
 using LifeSimulation.Characters;
+using LifeSimulation.Simulation;
 using UnityEngine;
 
 namespace LifeSimulation.World
@@ -9,6 +10,19 @@ namespace LifeSimulation.World
     {
         const string RootName = "WillowCreek";
         const string PlayerHouseId = "b_z01_player_house";
+
+        void Awake()
+        {
+            if (!Application.isPlaying)
+            {
+                return;
+            }
+
+            if (GetComponent<NeighborhoodSimulation>() == null)
+            {
+                gameObject.AddComponent<NeighborhoodSimulation>();
+            }
+        }
 
         void OnEnable()
         {
@@ -373,10 +387,20 @@ namespace LifeSimulation.World
             var bed = GameObject.CreatePrimitive(PrimitiveType.Cube);
             bed.name = "PlayerHomeBed";
             bed.transform.SetParent(home.transform, false);
-            bed.transform.position = new Vector3(x, 0.4f, z + 1.3f);
+            bed.transform.position = new Vector3(PlayerHome.BedPoint.x, 0.4f, PlayerHome.BedPoint.z);
             bed.transform.localScale = new Vector3(1.8f, 0.55f, 2f);
             Paint(bed, bedMaterial);
             MarkTransient(bed);
+
+            SolidBox(home.transform, "PlayerHomeTable", new Vector3(PlayerHome.MealPoint.x, 0.35f, PlayerHome.MealPoint.z), new Vector3(1.1f, 0.7f, 1.1f), floorMaterial);
+            var meal = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            meal.name = "PlayerHomeMeal";
+            meal.transform.SetParent(home.transform, false);
+            meal.transform.position = new Vector3(PlayerHome.MealPoint.x, 0.78f, PlayerHome.MealPoint.z);
+            meal.transform.localScale = new Vector3(0.55f, 0.06f, 0.55f);
+            RemoveCollider(meal);
+            Paint(meal, bedMaterial);
+            MarkTransient(meal);
         }
 
         static void SolidBox(Transform parent, string objectName, Vector3 position, Vector3 scale, Material material)

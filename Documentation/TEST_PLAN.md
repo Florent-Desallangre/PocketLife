@@ -1,6 +1,6 @@
 # Plan de tests
 
-Aucun test n'est encore écrit. Cette liste reprend la section 10 du document maître. Un test n'est coché que lorsqu'il a été exécuté et que le résultat est conservé.
+Cette liste reprend la section 10 du document maître. Un test n'est coché que lorsqu'il a été exécuté et que le résultat est conservé. Les tests d'horloge, de besoins et de lumière du jour sont écrits. Ils n'ont pas été relancés dans l'éditeur pendant cette session.
 
 ## EditMode à créer
 

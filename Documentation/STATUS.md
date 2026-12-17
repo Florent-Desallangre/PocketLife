@@ -36,7 +36,8 @@ Dernière mise à jour : 17 décembre 2026.
 - Personnage capsule, CharacterController 1,8 m / rayon 0,3 m, marche 3,5 m/s, course 5,2 m/s.
 - Caméra Cinemachine : distance 18 m, pitch 32–55°, FOV 40°. En marchant, elle se replace derrière le personnage.
 - Contrôles : clavier/souris via Input System, joystick virtuel en bas à gauche, zone de regard à droite, bouton Courir.
-- Horloge : une minute réelle = une heure de jeu. Le quartier commence au jour 1, 08:00, affiché en haut à gauche.
+- Horloge : une minute réelle = une heure de jeu, indépendante de `timeScale`. Le quartier commence au jour 1, 08:00. Le bouton Temps en haut à gauche passe par x1, x2, x3 et Pause.
+- Besoins : faim 80 et énergie 90 au départ, affichées sous l'heure. Elles baissent avec le temps. Dans la maison, Dormir avance de 8 heures et remplit l'énergie. Manger rend 40 de faim. La lumière du soleil suit l'heure.
 - Monde Willow Creek : le plan est dans `Assets/_Project/Resources/World/world_definition.json`. Au Play, les deux zones (résidentiel 800–1200, centre-ville 400–800) apparaissent en volumes. Le joueur apparaît devant sa maison, au point (920, 1015.53). La maison fait 5,75 m de large, cinq largeurs de personnage. Le bouton Entrer (touche E) ouvre une pièce ; Sortir ramène devant la porte.
 - Pour essayer : ouvrir le projet et lancer la scène Bootstrap.
 
@@ -59,7 +60,7 @@ Dernière mise à jour : 17 décembre 2026.
 
 ## Prochaine étape
 
-Build Android Development dès que l'éditeur est fermé et qu'un téléphone est branché en débogage USB. L'installation sur l'appareil reste le critère bloquant de la Phase 1.
+Build Android Development dès que l'éditeur est fermé et qu'un téléphone est branché en débogage USB. L'installation sur l'appareil reste le critère bloquant de la Phase 1. En attendant, la suite du document est le vertical slice visuel, puis les routines des trois premiers PNJ.
 
 ## Intervention utilisateur
 

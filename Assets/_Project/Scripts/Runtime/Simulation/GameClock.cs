@@ -9,6 +9,7 @@ namespace LifeSimulation.Simulation
         public int Day { get; private set; }
         public int Hour { get; private set; }
         public int Minute => (int)(hourFraction * 60f);
+        public float Speed { get; private set; } = 1f;
 
         float hourFraction;
 
@@ -39,14 +40,66 @@ namespace LifeSimulation.Simulation
             hourFraction = minute / 60f;
         }
 
-        public void Advance(float realSeconds)
+        public void SetSpeed(float speed)
         {
-            if (realSeconds <= 0f)
+            if (speed <= 0f)
             {
+                Speed = 0f;
                 return;
             }
 
-            var totalHours = Hour + hourFraction + realSeconds / RealSecondsPerGameHour;
+            if (speed < 1.5f)
+            {
+                Speed = 1f;
+                return;
+            }
+
+            Speed = speed < 2.5f ? 2f : 3f;
+        }
+
+        public void CycleSpeed()
+        {
+            if (Speed <= 0f)
+            {
+                SetSpeed(1f);
+            }
+            else if (Speed < 1.5f)
+            {
+                SetSpeed(2f);
+            }
+            else if (Speed < 2.5f)
+            {
+                SetSpeed(3f);
+            }
+            else
+            {
+                SetSpeed(0f);
+            }
+        }
+
+        public string SpeedLabel()
+        {
+            return Speed <= 0f ? "Pause" : $"x{Speed:0}";
+        }
+
+        public float Advance(float realSeconds)
+        {
+            if (realSeconds <= 0f || Speed <= 0f)
+            {
+                return 0f;
+            }
+
+            return AdvanceGameHours(realSeconds / RealSecondsPerGameHour * Speed);
+        }
+
+        public float AdvanceGameHours(float gameHours)
+        {
+            if (gameHours <= 0f)
+            {
+                return 0f;
+            }
+
+            var totalHours = Hour + hourFraction + gameHours;
             var wholeHours = (int)totalHours;
             hourFraction = totalHours - wholeHours;
             if (hourFraction < 0f)
@@ -56,6 +109,7 @@ namespace LifeSimulation.Simulation
 
             Day += wholeHours / HoursPerDay;
             Hour = wholeHours % HoursPerDay;
+            return gameHours;
         }
 
         public string FormatLabel()
