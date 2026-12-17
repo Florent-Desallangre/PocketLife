@@ -55,6 +55,12 @@ Localization et Addressables ne sont pas installés.
 - Rider et Visual Studio Code ne sont pas installés.
 - L'IDE de travail est Cursor. Le champ External Script Editor sera pointé vers Cursor à la première ouverture sous licence.
 
+## 2026-12-17 — Module iOS
+
+- Installé avec Unity Hub en ligne de commande sur l'éditeur déjà présent : `install-modules --version 6000.3.23f1 -m ios`.
+- Résultat Hub : `installed successfully`. Dossier vérifié : `PlaybackEngines/iOSSupport`.
+- Aucun build iOS n'a été lancé.
+
 ## 2026-12-17 — Blender
 
 - Correctif retenu : **5.2.6 LTS**, dernier fichier `blender-5.2.6-macos-arm64.dmg` publié dans `Blender5.2/` le jour de l'installation.

@@ -7,3 +7,4 @@
 - Orientation paysage, identifiant de bundle provisoire, packages du document maître.
 - Documentation initiale. Aucune fonctionnalité de jeu.
 - Installation de Blender 5.2.6 LTS.
+- Installation du module iOS Build Support pour Unity 6000.3.23f1.

@@ -8,7 +8,7 @@ Les builds ne sont pas encore produits. Les sorties iront dans `Builds/Android` 
 - Version : 6000.3.23f1 (`09d2ecc7fb28`)
 - Android : `/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer`
 - SDK, NDK et OpenJDK : ceux de ce module, pas une installation séparée
-- iOS : module non installé. Xcode 26.5 est présent.
+- iOS : `/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/iOSSupport`. Xcode 26.5 est présent.
 
 ## Identité provisoire
 
