@@ -83,6 +83,13 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - Le modèle de projet enregistrait `m_LastMaterialVersion: 9`. L'URP intégré à Unity 6000.3 a dix étapes de mise à niveau, donc l'éditeur affiche la fenêtre « URP Material upgrade » à l'ouverture.
 - L'étape 10 ne concerne que l'émission. Les matériaux du quartier ont le drapeau « emission noire », donc leur fichier ne change pas. Seul `ProjectSettings/URPProjectSettings.asset` passe à la version 10, ce qui empêche la fenêtre de revenir.
 
+## 2026-12-17 — Végétation du quartier
+
+- Le vertical slice visuel commence par ce qui se voit devant la maison : un chemin jusqu'à l'avenue, des arbres le long de la rue et trois arbres dans le parc.
+- Un arbre fait environ 3,2 m, deux hauteurs de personnage. Le tronc a un collider, le feuillage non, pour ne pas pousser la caméra.
+- Le chemin laisse un passage libre devant la porte. Les arbres de la rangée restent à au moins 3,2 m de cet axe.
+- La pièce gagne un tapis et une fenêtre. Pas de nouveau build téléphone : l'essai se fait dans l'éditeur.
+
 ## 2026-12-17 — Vitesse et caméra après essai sur le ROG Phone
 
 - La marche passe de 3,5 à 5,2 m/s, la course de 5,2 à 7,6 m/s. L'essai sur le téléphone trouvait le déplacement trop lent pour la taille des maisons.

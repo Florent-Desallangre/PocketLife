@@ -23,3 +23,4 @@
 - Horloge en pause, x1, x2 et x3. La lumière suit l'heure. Faim et énergie s'affichent. Dans la maison, Dormir et Manger agissent sur ces jauges.
 - Premier APK Android Development installé et lancé sur l'ASUS ROG Phone `ASUS_I005DA`.
 - Marche et course plus rapides. Caméra un peu plus basse, et suivi qui termine son placement derrière le personnage.
+- Chemin devant la maison, arbres le long de la rue et dans le parc, tapis et fenêtre dans la pièce.

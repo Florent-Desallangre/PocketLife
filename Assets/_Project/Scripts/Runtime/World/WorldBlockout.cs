@@ -85,6 +85,7 @@ namespace LifeSimulation.World
 
             BuildRoads(root.transform, world.links, primary, secondary, path);
             BuildNpcs(root.transform, world, person);
+            BuildStreetDressing(root.transform);
             BuildHomeInterior(root.transform, civic);
             if (Application.isPlaying)
             {
@@ -346,6 +347,61 @@ namespace LifeSimulation.World
             }
         }
 
+        static void BuildStreetDressing(Transform parent)
+        {
+            var trunk = MaterialOf(new Color(0.45f, 0.32f, 0.22f));
+            var leaf = MaterialOf(new Color(0.33f, 0.62f, 0.28f));
+            var leafAlt = MaterialOf(new Color(0.46f, 0.72f, 0.36f));
+            var path = MaterialOf(new Color(0.76f, 0.66f, 0.46f));
+            var avenueNorth = StreetDressing.AvenueCenterZ + StreetDressing.AvenueHalfWidth;
+            var pathLength = StreetDressing.PathEndZ - avenueNorth;
+            var walk = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            walk.name = "PlayerHomePath";
+            walk.transform.SetParent(parent, false);
+            walk.transform.position = new Vector3(StreetDressing.PlayerDoorX, 0.035f, avenueNorth + pathLength * 0.5f);
+            walk.transform.localScale = new Vector3(2.2f, 0.04f, pathLength);
+            RemoveCollider(walk);
+            Paint(walk, path);
+            MarkTransient(walk);
+
+            var index = 0;
+            for (var x = StreetDressing.FirstTreeX; x <= StreetDressing.LastTreeX + 0.01f; x += StreetDressing.TreeSpacing)
+            {
+                if (!StreetDressing.KeepsTheDoorClear(x))
+                {
+                    continue;
+                }
+
+                PlaceTree(parent, new Vector3(x, 0f, StreetDressing.TreeRowZ), trunk, index % 2 == 0 ? leaf : leafAlt);
+                index++;
+            }
+
+            foreach (var tree in StreetDressing.ParkTrees)
+            {
+                PlaceTree(parent, new Vector3(tree.x, 0f, tree.y), trunk, leaf);
+            }
+        }
+
+        static void PlaceTree(Transform parent, Vector3 position, Material trunk, Material leaf)
+        {
+            var stem = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            stem.name = "TreeTrunk";
+            stem.transform.SetParent(parent, false);
+            stem.transform.position = position + new Vector3(0f, 0.85f, 0f);
+            stem.transform.localScale = new Vector3(0.42f, 0.85f, 0.42f);
+            Paint(stem, trunk);
+            MarkTransient(stem);
+
+            var canopy = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            canopy.name = "TreeCanopy";
+            canopy.transform.SetParent(parent, false);
+            canopy.transform.position = position + new Vector3(0f, 2.35f, 0f);
+            canopy.transform.localScale = new Vector3(2.3f, 1.7f, 2.3f);
+            RemoveCollider(canopy);
+            Paint(canopy, leaf);
+            MarkTransient(canopy);
+        }
+
         static void BuildHomeInterior(Transform parent, Material doorMaterial)
         {
             var home = new GameObject("PlayerHome");
@@ -401,6 +457,26 @@ namespace LifeSimulation.World
             RemoveCollider(meal);
             Paint(meal, bedMaterial);
             MarkTransient(meal);
+
+            var rugMaterial = MaterialOf(new Color(0.62f, 0.28f, 0.32f));
+            var glass = MaterialOf(new Color(0.55f, 0.78f, 0.84f));
+            var rug = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            rug.name = "PlayerHomeRug";
+            rug.transform.SetParent(home.transform, false);
+            rug.transform.position = new Vector3(x, 0.1f, z - 0.15f);
+            rug.transform.localScale = new Vector3(3.1f, 0.03f, 2.3f);
+            RemoveCollider(rug);
+            Paint(rug, rugMaterial);
+            MarkTransient(rug);
+
+            var window = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            window.name = "PlayerHomeWindow";
+            window.transform.SetParent(home.transform, false);
+            window.transform.position = new Vector3(x, 1.65f, z + halfZ - 0.22f);
+            window.transform.localScale = new Vector3(1.5f, 0.9f, 0.06f);
+            RemoveCollider(window);
+            Paint(window, glass);
+            MarkTransient(window);
         }
 
         static void SolidBox(Transform parent, string objectName, Vector3 position, Vector3 scale, Material material)
