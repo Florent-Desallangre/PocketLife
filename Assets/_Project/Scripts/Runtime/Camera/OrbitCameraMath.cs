@@ -13,5 +13,17 @@ namespace LifeSimulation.Cameras
         {
             return ClampPitch(pitch - lookPixelsY * degreesPerPixel, minPitch, maxPitch);
         }
+
+        public static float FollowYaw(float currentYaw, float desiredYaw, float smoothTime, float deltaTime)
+        {
+            var delta = Mathf.DeltaAngle(currentYaw, desiredYaw);
+            if (smoothTime <= 0.0001f || deltaTime <= 0f)
+            {
+                return Mathf.DeltaAngle(0f, desiredYaw);
+            }
+
+            var blend = 1f - Mathf.Exp(-deltaTime / smoothTime);
+            return Mathf.DeltaAngle(0f, currentYaw + delta * blend);
+        }
     }
 }

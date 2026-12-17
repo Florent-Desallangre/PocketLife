@@ -11,6 +11,7 @@ Aucun test n'est encore écrit. Cette liste reprend la section 10 du document ma
 - [ ] Sauvegarde, chargement, fichier invalide, migration
 - [ ] Placement de meuble : collision et rotation de 90°
 - [ ] Dialogue : sélection et fallback
+- [ ] Horloge : minute réelle, heure de jeu, passage au jour suivant
 - [ ] Routines PNJ
 
 ## PlayMode à créer

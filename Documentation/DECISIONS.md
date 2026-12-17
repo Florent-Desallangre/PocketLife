@@ -83,6 +83,21 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - Le modèle de projet enregistrait `m_LastMaterialVersion: 9`. L'URP intégré à Unity 6000.3 a dix étapes de mise à niveau, donc l'éditeur affiche la fenêtre « URP Material upgrade » à l'ouverture.
 - L'étape 10 ne concerne que l'émission. Les matériaux du quartier ont le drapeau « emission noire », donc leur fichier ne change pas. Seul `ProjectSettings/URPProjectSettings.asset` passe à la version 10, ce qui empêche la fenêtre de revenir.
 
+## 2026-12-17 — Horloge et zone sûre
+
+- Une minute réelle avance d'une heure de jeu, et une journée dure 24 minutes réelles. Le prototype commence au jour 1 à 08:00, heure de matinée, plutôt qu'à minuit.
+- L'heure est un libellé en haut à gauche. Les contrôles tactiles sont replacés dans la zone sûre de l'écran : sur un ordinateur, cette zone couvre tout l'écran, donc la disposition ne change pas.
+
+## 2026-12-17 — Caméra qui se place derrière le personnage
+
+- Le glisser pour tourner la vue reste disponible, sur la zone droite et à la souris.
+- Tant que le personnage marche et que le joueur ne tient pas la caméra, l'orbite rejoint en douceur le cap du personnage, en une demi-seconde. La vue se replace donc derrière lui, comme dans Animal Crossing. À l'arrêt, elle reste où elle est.
+
+## 2026-12-17 — Réglages manquants dans Neighborhood
+
+- La scène enregistrée laissait `PlayerMotor.settings` et `OrbitCameraDriver.settings` vides. Le moteur quittait `Update` immédiatement, donc ni le clavier ni le joystick ne déplaçaient le personnage. La caméra restait en place parce que sa pose initiale est écrite sur le composant Cinemachine.
+- Les deux références pointent maintenant vers `LocomotionSettings` et `CameraSettings`. Si une référence manque encore, le composant crée une instance avec les valeurs par défaut et écrit une erreur dans la console.
+
 ## 2026-12-17 — Prototype de déplacement
 
 - La scène d'exemple du modèle n'est plus dans les Build Settings. L'entrée est Bootstrap, qui charge Neighborhood.

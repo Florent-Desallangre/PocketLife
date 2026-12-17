@@ -21,3 +21,4 @@ MonoBehaviour:
   SensitivityDegreesPerPixel: 0.15
   FieldOfView: 45
   PositionDamping: 0.15
+  FollowYawSmoothTime: 0.5

@@ -34,8 +34,9 @@ Dernière mise à jour : 17 décembre 2026.
 
 - Scènes `Bootstrap` et `Neighborhood` dans le build. Bootstrap charge le quartier.
 - Personnage capsule, CharacterController 1,8 m / rayon 0,3 m, marche 3,5 m/s, course 5,2 m/s.
-- Caméra Cinemachine : distance 7,5 m, pitch 25–55°, FOV 45°, évitement d'obstacles.
+- Caméra Cinemachine : distance 7,5 m, pitch 25–55°, FOV 45°, évitement d'obstacles. En marchant, elle se replace derrière le personnage.
 - Contrôles : clavier/souris via Input System, joystick virtuel en bas à gauche, zone de regard à droite, bouton Courir.
+- Horloge : une minute réelle = une heure de jeu. Le quartier commence au jour 1, 08:00, affiché en haut à gauche.
 - Pour essayer : ouvrir le projet et lancer la scène Bootstrap.
 
 ## Vérifié
@@ -51,12 +52,13 @@ Dernière mise à jour : 17 décembre 2026.
 
 ## À résoudre
 
-- Phase 0 est ouverte dans l'éditeur. Il reste les scènes Bootstrap et Neighborhood, le déplacement et la caméra (Phase 1), puis un build Android sur appareil.
+- Aucun build Android n'est encore produit. Aucun téléphone n'est branché, l'éditeur occupe le projet, et le disque n'a plus qu'environ 14 Go de libre.
+- La caméra et le tactile n'ont pas été jugés sur un appareil.
 
 ## Prochaine étape
 
-Build Android Development, installé sur un téléphone branché en débogage USB. Ensuite seulement : juger le déplacement et la caméra sur l'appareil.
+Build Android Development dès que l'éditeur est fermé et qu'un téléphone est branché en débogage USB. L'installation sur l'appareil reste le critère bloquant de la Phase 1.
 
 ## Intervention utilisateur
 
-Aucune pour continuer dans l'éditeur. Un téléphone Android branché sera nécessaire seulement pour le build de test de la Phase 1.
+Brancher un téléphone Android en débogage USB, puis fermer l'éditeur Unity le temps du build. Rien d'autre n'est demandé pour jouer dans l'éditeur.

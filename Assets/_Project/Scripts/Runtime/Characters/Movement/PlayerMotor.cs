@@ -16,6 +16,11 @@ namespace LifeSimulation.Characters
         void Awake()
         {
             controller = GetComponent<CharacterController>();
+            if (settings == null)
+            {
+                settings = ScriptableObject.CreateInstance<LocomotionSettings>();
+                Debug.LogError("LocomotionSettings manquant sur le joueur. Les vitesses par défaut sont utilisées.", this);
+            }
         }
 
         public void Initialize(LocomotionSettings locomotionSettings, GameplayInput gameplayInput)

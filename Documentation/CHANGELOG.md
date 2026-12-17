@@ -14,3 +14,6 @@
 - Scènes Bootstrap et Neighborhood, personnage placeholder, caméra troisième personne et contrôles tactiles.
 - Tests EditMode de la locomotion et du pitch, test PlayMode de déplacement.
 - Matériaux URP alignés sur la version 10 attendue par l'éditeur 6000.3. Les trois matériaux du quartier n'ont pas changé d'apparence.
+- Le joueur et la caméra du quartier reçoivent leurs réglages. Sans eux, le déplacement ignorait le clavier et le joystick.
+- En marchant, la caméra se replace seule derrière le personnage. Le glisser manuel reste prioritaire.
+- Horloge de jeu : une minute réelle vaut une heure. Le HUD affiche le jour et l'heure, et les contrôles respectent la zone sûre de l'écran.

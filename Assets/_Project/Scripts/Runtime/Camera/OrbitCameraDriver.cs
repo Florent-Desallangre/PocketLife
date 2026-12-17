@@ -18,6 +18,12 @@ namespace LifeSimulation.Cameras
             {
                 orbital = GetComponent<CinemachineOrbitalFollow>();
             }
+
+            if (settings == null)
+            {
+                settings = ScriptableObject.CreateInstance<CameraSettings>();
+                Debug.LogError("CameraSettings manquant sur la caméra. Les valeurs par défaut sont utilisées.", this);
+            }
         }
 
         public void Initialize(CameraSettings cameraSettings, GameplayInput gameplayInput, CinemachineOrbitalFollow orbitalFollow)
@@ -75,23 +81,29 @@ namespace LifeSimulation.Cameras
                 return;
             }
 
+            var horizontal = orbital.HorizontalAxis;
+            var vertical = orbital.VerticalAxis;
             var look = input.LookPixels;
-            if (look.sqrMagnitude < 0.0001f)
+            if (look.sqrMagnitude > 0.0001f)
             {
-                return;
+                horizontal.Value += look.x * settings.SensitivityDegreesPerPixel;
+                vertical.Value = OrbitCameraMath.ApplyLookPitch(
+                    vertical.Value,
+                    look.y,
+                    settings.SensitivityDegreesPerPixel,
+                    settings.MinPitch,
+                    settings.MaxPitch);
+            }
+            else if (input.Move.sqrMagnitude > 0.0001f && orbital.FollowTarget != null)
+            {
+                horizontal.Value = OrbitCameraMath.FollowYaw(
+                    horizontal.Value,
+                    orbital.FollowTarget.eulerAngles.y,
+                    settings.FollowYawSmoothTime,
+                    Time.deltaTime);
             }
 
-            var horizontal = orbital.HorizontalAxis;
-            horizontal.Value += look.x * settings.SensitivityDegreesPerPixel;
             orbital.HorizontalAxis = horizontal;
-
-            var vertical = orbital.VerticalAxis;
-            vertical.Value = OrbitCameraMath.ApplyLookPitch(
-                vertical.Value,
-                look.y,
-                settings.SensitivityDegreesPerPixel,
-                settings.MinPitch,
-                settings.MaxPitch);
             orbital.VerticalAxis = vertical;
         }
     }

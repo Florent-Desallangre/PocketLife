@@ -30,6 +30,7 @@ namespace LifeSimulation.EditorTools
 
             var locomotion = LoadOrCreate<LocomotionSettings>(SettingsDirectory + "/LocomotionSettings.asset");
             var cameraSettings = LoadOrCreate<CameraSettings>(SettingsDirectory + "/CameraSettings.asset");
+            AssetDatabase.SaveAssets();
             var actions = AssetDatabase.LoadAssetAtPath<UnityEngine.InputSystem.InputActionAsset>("Assets/InputSystem_Actions.inputactions");
             if (actions == null)
             {
@@ -105,6 +106,7 @@ namespace LifeSimulation.EditorTools
             var gameplayInput = player.AddComponent<GameplayInput>();
             var reader = player.AddComponent<DeviceInputReader>();
             var motor = player.AddComponent<PlayerMotor>();
+            motor.Initialize(locomotion, gameplayInput);
             var lookTarget = new GameObject("LookTarget");
             lookTarget.transform.SetParent(player.transform, false);
             lookTarget.transform.localPosition = new Vector3(0f, 1.45f, 0f);
@@ -170,6 +172,13 @@ namespace LifeSimulation.EditorTools
             driverObject.FindProperty("orbital").objectReferenceValue = orbital;
             driverObject.ApplyModifiedPropertiesWithoutUndo();
 
+            if (motorObject.FindProperty("settings").objectReferenceValue == null || driverObject.FindProperty("settings").objectReferenceValue == null)
+            {
+                throw new System.InvalidOperationException("Les réglages de déplacement ou de caméra n'ont pas été enregistrés dans la scène.");
+            }
+
+            EditorUtility.SetDirty(motor);
+            EditorUtility.SetDirty(driver);
             EditorSceneManager.SaveScene(scene, NeighborhoodPath);
         }
 
@@ -183,6 +192,7 @@ namespace LifeSimulation.EditorTools
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
             canvasObject.AddComponent<GraphicRaycaster>();
+            canvasObject.AddComponent<NeighborhoodHud>();
 
             var look = CreateImage("LookZone", canvasObject.transform, new Color(1f, 1f, 1f, 0f));
             var lookRect = look.rectTransform;

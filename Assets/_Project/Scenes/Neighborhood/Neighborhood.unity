@@ -855,7 +855,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67c948bb0b1d64a2ea4d12c76384317c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LifeSimulation.Runtime::LifeSimulation.Cameras.OrbitCameraDriver
-  settings: {fileID: 0}
+  settings: {fileID: 11400000, guid: f416f5ea91ec74e7ebaef7860be3dc0c, type: 2}
   input: {fileID: 1587754412}
   orbital: {fileID: 1392767526}
 --- !u!114 &1392767524
@@ -1288,7 +1288,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d3d542abcf1f4d909e601a2100ef87b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LifeSimulation.Runtime::LifeSimulation.Characters.PlayerMotor
-  settings: {fileID: 0}
+  settings: {fileID: 11400000, guid: 5a349faedf8e240bdb91904395f12133, type: 2}
   input: {fileID: 1587754412}
 --- !u!114 &1587754415
 MonoBehaviour:
@@ -1341,6 +1341,7 @@ GameObject:
   - component: {fileID: 1628755094}
   - component: {fileID: 1628755093}
   - component: {fileID: 1628755092}
+  - component: {fileID: 1628755096}
   m_Layer: 0
   m_Name: TouchControls
   m_TagString: Untagged
@@ -1365,6 +1366,18 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &1628755096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1628755091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4a8e2f17b3d4e6a9f0c5d8b21e7a463, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LifeSimulation.UI::LifeSimulation.UI.NeighborhoodHud
 --- !u!114 &1628755093
 MonoBehaviour:
   m_ObjectHideFlags: 0

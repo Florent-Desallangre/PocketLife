@@ -14,5 +14,6 @@ namespace LifeSimulation.Cameras
         public float SensitivityDegreesPerPixel = 0.15f;
         public float FieldOfView = 45f;
         public float PositionDamping = 0.15f;
+        public float FollowYawSmoothTime = 0.5f;
     }
 }
