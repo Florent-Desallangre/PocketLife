@@ -17,7 +17,7 @@ Dernière mise à jour : 17 décembre 2026.
 | Blender | 5.2 LTS | **5.2.6 LTS** installé dans `/Applications/Blender.app` (build du 15 décembre 2026, hash `7ff2de0bb2c1`). Somme SHA-256 du DMG vérifiée. |
 | Rider / VS Code | l'un des deux | absents de `/Applications` |
 | IDE utilisé | documenté | Cursor |
-| Licence Unity | active | **absente** : jeton d'accès Hub indisponible |
+| Licence Unity | active | **Unity Personal**, groupe `9072440673335-UnityPersXXXX`, expiration illimitée |
 
 ## Projet
 
@@ -32,26 +32,22 @@ Dernière mise à jour : 17 décembre 2026.
 
 ## Vérifié
 
-- L'éditeur 6000.3.23f1 démarre en batchmode et clone le modèle URP (dossiers `Assets`, `Packages`, `ProjectSettings` présents).
-- Il s'arrête ensuite : `No valid Unity Editor license found`, code de sortie **198**.
-- Journal : `/Users/florent/Developer/unity-create-pocketlife.log`
+- Licence Personal reconnue après redémarrage du Hub. Le jeton cloud reste indisponible, sans bloquer l'ouverture.
+- Première ouverture : échec de compilation, Input System 1.12.0, `BuildTarget.ReservedCFE`. Journal : `~/Developer/unity-reopen-pocketlife.log`.
+- Seconde ouverture après passage à Input System 1.20.2 : `Exiting batchmode successfully`, code **0**. Journal : `~/Developer/unity-reopen-pocketlife-2.log`.
+- `Packages/packages-lock.json` régénéré. URP 17.3.0, Cinemachine 3.1.8, Input System 1.20.2, AI Navigation 2.0.0, Test Framework 1.6.0.
 - Aucun test EditMode/PlayMode n'a été exécuté.
 - Aucun build Android ou iOS n'a été produit.
-- Le projet n'a pas été rouvert après fermeture : la licence bloque cette preuve.
 - Le module iOS est installé. Aucun export Xcode n'a encore été fait.
 
 ## À résoudre
 
-- Activer une licence Unity dans le Hub, connecté au compte qui possède l'éditeur.
-- Rouvrir le projet et confirmer l'absence d'erreur de compilation et de package manquant.
-- Régénérer `Packages/packages-lock.json` (le verrou du modèle était incohérent avec le manifeste, il a été retiré).
+- Phase 0 est ouverte dans l'éditeur. Il reste les scènes Bootstrap et Neighborhood, le déplacement et la caméra (Phase 1), puis un build Android sur appareil.
 
 ## Prochaine étape
 
-Dès que la licence est active : ouvrir le projet, résoudre les packages (URP, Input System, Cinemachine 3.1.8, AI Navigation, Test Framework, uGUI), puis créer les scènes Bootstrap et Neighborhood (Phase 1).
+Créer les scènes Bootstrap et Neighborhood, un personnage placeholder, la caméra Cinemachine et le déplacement tactile.
 
 ## Intervention utilisateur
 
-Une seule action est bloquante :
-
-Ouvrir **Unity Hub**, se connecter, et activer une licence (Personal ou autre) pour Unity **6000.3.23f1**. Dès que c'est fait, le projet peut être rouvert et la Phase 1 commencée.
+Aucune pour continuer dans l'éditeur. Un téléphone Android branché sera nécessaire seulement pour le build de test de la Phase 1.

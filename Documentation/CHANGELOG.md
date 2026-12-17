@@ -8,3 +8,6 @@
 - Documentation initiale. Aucune fonctionnalité de jeu.
 - Installation de Blender 5.2.6 LTS.
 - Installation du module iOS Build Support pour Unity 6000.3.23f1.
+- Ouverture du projet sous licence Unity Personal.
+- Input System passé de 1.12.0 à 1.20.2 pour compiler sur 6000.3.23f1.
+- URP et Test Framework alignés sur les versions intégrées à l'éditeur : 17.3.0 et 1.6.0.

@@ -22,10 +22,10 @@ Les choix du document maître ne sont pas redécrits ici. Ce fichier ne contient
 
 Conservés, car exigés ou nécessaires au modèle mobile :
 
-- `com.unity.render-pipelines.universal` 17.0.1
-- `com.unity.inputsystem` 1.12.0
+- `com.unity.render-pipelines.universal` 17.3.0
+- `com.unity.inputsystem` 1.20.2 (voir la décision de compilation ci-dessous)
 - `com.unity.ai.navigation` 2.0.0
-- `com.unity.test-framework` 1.4.2
+- `com.unity.test-framework` 1.6.0
 - `com.unity.ugui` 2.0.0
 - `com.unity.ide.rider` 3.0.27 et `com.unity.ide.visualstudio` 2.0.22 (intégration éditeur, pas du gameplay)
 
@@ -54,6 +54,16 @@ Localization et Addressables ne sont pas installés.
 
 - Rider et Visual Studio Code ne sont pas installés.
 - L'IDE de travail est Cursor. Le champ External Script Editor sera pointé vers Cursor à la première ouverture sous licence.
+
+## 2026-12-17 — Input System 1.20.2
+
+Le modèle URP demandait `com.unity.inputsystem` 1.12.0. À la première ouverture sous licence, la compilation s'arrête :
+
+`InputSystemPluginControl.cs(47,25): error CS0117: 'BuildTarget' does not contain a definition for 'ReservedCFE'`
+
+`BuildTarget.ReservedCFE` n'existe plus dans Unity 6000.3.23f1. Le correctif le moins large est la branche Input System dont le minimum déclaré est Unity 6000.0 : **1.20.2**, dernière version stable le 17 décembre 2026. Elle remplace cet identifiant par une valeur numérique. Les versions 1.14 à 1.19 visent Unity 2021.3 ou 2022.3.
+
+L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle : URP **17.3.0** (demandé 17.0.1) et Test Framework **1.6.0** (demandé 1.4.2), source `builtin`. Le manifeste est aligné sur ces versions réellement chargées. Cinemachine 3.1.8 a tiré Splines 2.9.0, dépendance directe du paquet, pas un ajout séparé.
 
 ## 2026-12-17 — Module iOS
 
