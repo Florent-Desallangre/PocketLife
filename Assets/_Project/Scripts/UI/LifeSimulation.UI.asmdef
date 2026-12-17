@@ -1,0 +1,17 @@
+{
+    "name": "LifeSimulation.UI",
+    "rootNamespace": "LifeSimulation",
+    "references": [
+        "LifeSimulation.Runtime",
+        "Unity.ugui"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

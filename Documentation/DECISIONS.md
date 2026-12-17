@@ -78,6 +78,14 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - `Blender --version` confirme `Blender 5.2.6 LTS`, branche `blender-v5.2-release`.
 - Blender 5.3 n'est pas installé.
 
+## 2026-12-17 — Prototype de déplacement
+
+- La scène d'exemple du modèle n'est plus dans les Build Settings. L'entrée est Bootstrap, qui charge Neighborhood.
+- Le joueur est une capsule. Le collider est sur le parent à l'échelle 1 : hauteur 1,8 m, rayon 0,3 m. Le mesh est un enfant mis à l'échelle.
+- La caméra est une `CinemachineCamera` avec Orbital Follow, Rotation Composer et Deoccluder. Le pitch est borné à 25–55°.
+- Le moteur lit `GameplayInput` et ne référence aucun widget. Le joystick, la zone de regard et le bouton Courir écrivent dans cet objet.
+- Le test PlayMode fixe `Time.captureDeltaTime` à 1/30 s. Sans ça, le batchmode produit des pas plus petits que `CharacterController.minMoveDistance` et le déplacement est ignoré.
+
 ## 2026-12-17 — Scène du modèle
 
 - `Assets/Scenes/SampleScene.unity` reste dans les Build Settings tant que Bootstrap et Neighborhood n'existent pas. Elle sera retirée à ce moment-là.

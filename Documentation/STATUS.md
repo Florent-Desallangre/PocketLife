@@ -30,14 +30,23 @@ Dernière mise à jour : 17 décembre 2026.
 - Orientation : autorotation conservée, portraits désactivés
 - Identifiant provisoire : `com.studio.lifesimulation.game`
 
+## Phase 1 en cours
+
+- Scènes `Bootstrap` et `Neighborhood` dans le build. Bootstrap charge le quartier.
+- Personnage capsule, CharacterController 1,8 m / rayon 0,3 m, marche 3,5 m/s, course 5,2 m/s.
+- Caméra Cinemachine : distance 7,5 m, pitch 25–55°, FOV 45°, évitement d'obstacles.
+- Contrôles : clavier/souris via Input System, joystick virtuel en bas à gauche, zone de regard à droite, bouton Courir.
+- Pour essayer : ouvrir le projet et lancer la scène Bootstrap.
+
 ## Vérifié
 
 - Licence Personal reconnue après redémarrage du Hub. Le jeton cloud reste indisponible, sans bloquer l'ouverture.
 - Première ouverture : échec de compilation, Input System 1.12.0, `BuildTarget.ReservedCFE`. Journal : `~/Developer/unity-reopen-pocketlife.log`.
 - Seconde ouverture après passage à Input System 1.20.2 : `Exiting batchmode successfully`, code **0**. Journal : `~/Developer/unity-reopen-pocketlife-2.log`.
 - `Packages/packages-lock.json` régénéré. URP 17.3.0, Cinemachine 3.1.8, Input System 1.20.2, AI Navigation 2.0.0, Test Framework 1.6.0.
-- Aucun test EditMode/PlayMode n'a été exécuté.
-- Aucun build Android ou iOS n'a été produit.
+- EditMode : 6 tests passés (`/tmp/pocketlife-editmode.xml`, 17 décembre 2026).
+- PlayMode : `PlayerMovesWhenInputIsHeld` passé (`/tmp/pocketlife-playmode.xml`). Le pas de temps a été fixé à 1/30 s, parce que le mode batch enchaîne des images trop courtes pour le CharacterController.
+- Aucun build Android ou iOS n'a été produit. La caméra n'a pas été jugée sur un téléphone.
 - Le module iOS est installé. Aucun export Xcode n'a encore été fait.
 
 ## À résoudre
@@ -46,7 +55,7 @@ Dernière mise à jour : 17 décembre 2026.
 
 ## Prochaine étape
 
-Créer les scènes Bootstrap et Neighborhood, un personnage placeholder, la caméra Cinemachine et le déplacement tactile.
+Build Android Development, installé sur un téléphone branché en débogage USB. Ensuite seulement : juger le déplacement et la caméra sur l'appareil.
 
 ## Intervention utilisateur
 

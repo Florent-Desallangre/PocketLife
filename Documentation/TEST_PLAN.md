@@ -17,7 +17,7 @@ Aucun test n'est encore écrit. Cette liste reprend la section 10 du document ma
 
 - [ ] Bootstrap
 - [ ] Changement de zone
-- [ ] Déplacement et collision
+- [x] Déplacement horizontal du joueur (PlayMode, pas de temps 1/30 s)
 - [ ] Interaction
 - [ ] Pause et reprise
 - [ ] Autosave et restauration

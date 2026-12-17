@@ -11,3 +11,5 @@
 - Ouverture du projet sous licence Unity Personal.
 - Input System passé de 1.12.0 à 1.20.2 pour compiler sur 6000.3.23f1.
 - URP et Test Framework alignés sur les versions intégrées à l'éditeur : 17.3.0 et 1.6.0.
+- Scènes Bootstrap et Neighborhood, personnage placeholder, caméra troisième personne et contrôles tactiles.
+- Tests EditMode de la locomotion et du pitch, test PlayMode de déplacement.
