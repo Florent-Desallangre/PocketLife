@@ -25,6 +25,8 @@ namespace LifeSimulation.UI
         NpcPresence[] neighbors = System.Array.Empty<NpcPresence>();
         CoinPickup[] pickups = System.Array.Empty<CoinPickup>();
         Mailbox[] mailboxes = System.Array.Empty<Mailbox>();
+        Bench[] benches = System.Array.Empty<Bench>();
+        NoticeBoard[] boards = System.Array.Empty<NoticeBoard>();
         NpcPresence greetTarget;
         CoinPickup coinTarget;
 
@@ -62,6 +64,8 @@ namespace LifeSimulation.UI
             neighbors = FindObjectsByType<NpcPresence>(FindObjectsSortMode.None);
             pickups = FindObjectsByType<CoinPickup>(FindObjectsSortMode.None);
             mailboxes = FindObjectsByType<Mailbox>(FindObjectsSortMode.None);
+            benches = FindObjectsByType<Bench>(FindObjectsSortMode.None);
+            boards = FindObjectsByType<NoticeBoard>(FindObjectsSortMode.None);
             hud = GetComponent<NeighborhoodHud>();
 
             foreach (var zone in world.zones)
@@ -143,8 +147,12 @@ namespace LifeSimulation.UI
             Offer(player.position, new Vector3(house.entryX, 0f, house.entryZ), radius, 4, "Entrer", ref best, ref caption, ref choice);
             for (var index = 0; index < closedDoors.Count; index++)
             {
-                var shop = closedDoorIds[index] == "b_z02_grocery_mvp";
-                Offer(player.position, closedDoors[index], radius, shop ? 9 : 5, shop ? "Acheter" : "Fermé", ref best, ref caption, ref choice);
+                var doorId = closedDoorIds[index];
+                var shop = doorId == "b_z02_grocery_mvp";
+                var cafe = doorId == "b_z02_cafe";
+                var doorChoice = cafe ? 12 : shop ? 9 : 5;
+                var doorCaption = cafe ? "Boire" : shop ? "Acheter" : "Fermé";
+                Offer(player.position, closedDoors[index], radius, doorChoice, doorCaption, ref best, ref caption, ref choice);
             }
 
             foreach (var npc in neighbors)
@@ -155,6 +163,26 @@ namespace LifeSimulation.UI
                 }
 
                 Consider(npc.transform.position, 3f, 6, "Saluer", ref best, ref caption, ref choice, () => greetTarget = npc);
+            }
+
+            foreach (var bench in benches)
+            {
+                if (bench == null)
+                {
+                    continue;
+                }
+
+                Consider(bench.transform.position, 1.8f, 10, "S'asseoir", ref best, ref caption, ref choice, () => { });
+            }
+
+            foreach (var board in boards)
+            {
+                if (board == null)
+                {
+                    continue;
+                }
+
+                Consider(board.transform.position, 2.2f, 11, "Lire", ref best, ref caption, ref choice, () => { });
             }
 
             foreach (var mailbox in mailboxes)
@@ -197,6 +225,25 @@ namespace LifeSimulation.UI
                     var who = string.IsNullOrEmpty(greetTarget.DisplayName) ? greetTarget.Profile : greetTarget.DisplayName;
                     hud.ShowSpeech(who + "\n" + result.Line + "\n" + result.Level);
                 }
+            }
+            else if (choice == 10 && simulation != null && hud != null)
+            {
+                if (simulation.Needs != null && simulation.Needs.Energy >= Needs.Max - 0.01f)
+                {
+                    hud.ShowSpeech("Le banc est confortable.");
+                }
+                else
+                {
+                    hud.ShowSpeech(simulation.Rest() ? "Tu reprends ton souffle.\n+12 énergie" : "Tu viens de t'asseoir.");
+                }
+            }
+            else if (choice == 11 && hud != null)
+            {
+                hud.ShowSpeech(NoticeBoard.Notice);
+            }
+            else if (choice == 12 && simulation != null && hud != null)
+            {
+                hud.ShowSpeech(simulation.BuyDrink() ? "Tu bois un café.\n-20 pièces" : DrinkRefusal(simulation));
             }
             else if (choice == 9 && simulation != null && hud != null)
             {
@@ -281,6 +328,16 @@ namespace LifeSimulation.UI
         void Press()
         {
             pressed = true;
+        }
+
+        static string DrinkRefusal(NeighborhoodSimulation simulation)
+        {
+            if (simulation.Needs != null && simulation.Needs.Energy >= Needs.Max - 0.01f)
+            {
+                return "Tu n'as plus soif.";
+            }
+
+            return "Pas assez de pièces.";
         }
 
         static bool HasEnter(Place place)

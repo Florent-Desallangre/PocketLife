@@ -77,6 +77,7 @@ namespace LifeSimulation.Tests
                     hunger = 40f,
                     energy = 70f,
                     coins = 520,
+                    lastRestHour = 3.5f,
                     clockSpeed = 2f,
                     relations = new[] { new SavedRelation { id = "npc_01", affinity = 12f, greets = 2, lastGreetHour = 1.2f } },
                     collected = new[] { "coin_yard" }
@@ -85,6 +86,7 @@ namespace LifeSimulation.Tests
                 var loaded = SavedGame.FromJson(SaveFiles.ReadText(path));
                 Assert.AreEqual(2, loaded.day);
                 Assert.AreEqual(520, loaded.coins);
+                Assert.AreEqual(3.5f, loaded.lastRestHour, 0.001f);
                 Assert.AreEqual("npc_01", loaded.relations[0].id);
                 Assert.AreEqual("coin_yard", loaded.collected[0]);
 

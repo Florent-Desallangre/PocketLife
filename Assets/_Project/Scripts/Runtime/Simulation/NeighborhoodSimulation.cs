@@ -16,7 +16,11 @@ namespace LifeSimulation.Simulation
         public Wallet Wallet { get; private set; }
 
         GameplayInput input;
+        public const float RestCooldownHours = 0.25f;
+        public const float RestEnergy = 12f;
+
         readonly List<string> collected = new List<string>();
+        float lastRestHour = -100f;
         string autoPath;
         string manualPath;
         float autosaveTimer;
@@ -52,6 +56,36 @@ namespace LifeSimulation.Simulation
                 autosaveTimer = 0f;
                 Write(autoPath);
             }
+        }
+
+        public bool Rest()
+        {
+            if (Needs == null || Clock == null || Needs.Energy >= Needs.Max - 0.01f)
+            {
+                return false;
+            }
+
+            if (Clock.TotalHours - lastRestHour < RestCooldownHours)
+            {
+                return false;
+            }
+
+            lastRestHour = Clock.TotalHours;
+            Needs.Restore(Needs.Hunger, Mathf.Min(Needs.Max, Needs.Energy + RestEnergy));
+            Write(autoPath);
+            return true;
+        }
+
+        public bool BuyDrink()
+        {
+            if (Wallet == null || Needs == null || Needs.Energy >= Needs.Max - 0.01f || !Wallet.TrySpend(20))
+            {
+                return false;
+            }
+
+            Needs.Restore(Needs.Hunger, Mathf.Min(Needs.Max, Needs.Energy + 15f));
+            Write(autoPath);
+            return true;
         }
 
         public bool BuySnack()
@@ -137,6 +171,7 @@ namespace LifeSimulation.Simulation
             Clock.SetSpeed(data.clockSpeed);
             Needs.Restore(data.hunger, data.energy);
             Wallet.Restore(data.coins);
+            lastRestHour = data.lastRestHour;
             Relations.Import(data.relations);
             collected.Clear();
             if (data.collected != null)
@@ -196,6 +231,7 @@ namespace LifeSimulation.Simulation
                 energy = Needs.Energy,
                 clockSpeed = Clock.Speed,
                 coins = Wallet.Coins,
+                lastRestHour = lastRestHour,
                 relations = Relations.Export(),
                 collected = collected.ToArray()
             };

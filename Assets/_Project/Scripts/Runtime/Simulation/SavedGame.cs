@@ -16,6 +16,7 @@ namespace LifeSimulation.Simulation
         public float energy = Needs.StartEnergy;
         public float clockSpeed = 1f;
         public int coins = Wallet.StartCoins;
+        public float lastRestHour = -100f;
         public SavedRelation[] relations;
         public string[] collected;
 

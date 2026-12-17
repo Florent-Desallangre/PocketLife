@@ -289,6 +289,14 @@ namespace LifeSimulation.World
                 {
                     box.AddComponent<Mailbox>();
                 }
+                else if (item.kind == "bench")
+                {
+                    box.AddComponent<Bench>();
+                }
+                else if (item.kind == "board")
+                {
+                    box.AddComponent<NoticeBoard>();
+                }
 
                 MarkTransient(box);
             }
