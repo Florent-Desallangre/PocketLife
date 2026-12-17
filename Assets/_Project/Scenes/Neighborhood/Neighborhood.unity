@@ -137,7 +137,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!23 &272068248
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -728,7 +728,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!23 &796658949
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1240,6 +1240,7 @@ GameObject:
   - component: {fileID: 1587754412}
   - component: {fileID: 1587754415}
   - component: {fileID: 1587754414}
+  - component: {fileID: 1587754417}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1268,7 +1269,7 @@ Transform:
   m_GameObject: {fileID: 1587754411}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.2, z: 0}
+  m_LocalPosition: {x: 920, y: 0.2, z: 1011}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1290,6 +1291,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: LifeSimulation.Runtime::LifeSimulation.Characters.PlayerMotor
   settings: {fileID: 11400000, guid: 5a349faedf8e240bdb91904395f12133, type: 2}
   input: {fileID: 1587754412}
+--- !u!114 &1587754417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1587754411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3c8a1d64e2b4f0a9c7d5e1b8a246790, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LifeSimulation.Runtime::LifeSimulation.World.WorldBlockout
 --- !u!114 &1587754415
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -3,6 +3,7 @@ using LifeSimulation.Cameras;
 using LifeSimulation.Characters;
 using LifeSimulation.Input;
 using LifeSimulation.UI;
+using LifeSimulation.World;
 using Unity.Cinemachine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -107,6 +108,7 @@ namespace LifeSimulation.EditorTools
             var reader = player.AddComponent<DeviceInputReader>();
             var motor = player.AddComponent<PlayerMotor>();
             motor.Initialize(locomotion, gameplayInput);
+            player.AddComponent<WorldBlockout>();
             var lookTarget = new GameObject("LookTarget");
             lookTarget.transform.SetParent(player.transform, false);
             lookTarget.transform.localPosition = new Vector3(0f, 1.45f, 0f);

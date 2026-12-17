@@ -12,6 +12,7 @@ Aucun test n'est encore écrit. Cette liste reprend la section 10 du document ma
 - [ ] Placement de meuble : collision et rotation de 90°
 - [ ] Dialogue : sélection et fallback
 - [ ] Horloge : minute réelle, heure de jeu, passage au jour suivant
+- [ ] Plan Willow Creek : zones, maison du joueur, façade du café, douze PNJ
 - [ ] Routines PNJ
 
 ## PlayMode à créer

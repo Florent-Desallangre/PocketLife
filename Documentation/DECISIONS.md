@@ -83,6 +83,13 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - Le modèle de projet enregistrait `m_LastMaterialVersion: 9`. L'URP intégré à Unity 6000.3 a dix étapes de mise à niveau, donc l'éditeur affiche la fenêtre « URP Material upgrade » à l'ouverture.
 - L'étape 10 ne concerne que l'émission. Les matériaux du quartier ont le drapeau « emission noire », donc leur fichier ne change pas. Seul `ProjectSettings/URPProjectSettings.asset` passe à la version 10, ce qui empêche la fenêtre de revenir.
 
+## 2026-12-17 — Plan Willow Creek
+
+- L'origine est le coin sud-ouest. X va vers l'est, Z vers le nord, le sol est à Y = 0. Un mètre vaut une unité.
+- L'emprise d'un bâtiment reste alignée sur le monde : `sizeX` est est-ouest, `sizeZ` est nord-sud. `rotY` dit où est la façade. 0° regarde le sud. Une rotation positive tourne cette façade vers l'est. Les coordonnées du plan le confirment : la porte du café est à 8 m à l'est du centre, soit la moitié des 16 m, sans échanger les axes.
+- Les positions d'entrée et de spawn du tableau sont conservées telles quelles, même quand l'écart n'est pas exactement 2 m.
+- Z01 et Z02 tiennent dans la même scène pour ce bloc. Le lien entre elles est une route de 12 m sur X = 800, de Z = 960 à Z = 670. Le NavMesh, les intérieurs et le chargement additif viendront quand les zones seront lourdes.
+
 ## 2026-12-17 — Horloge et zone sûre
 
 - Une minute réelle avance d'une heure de jeu, et une journée dure 24 minutes réelles. Le prototype commence au jour 1 à 08:00, heure de matinée, plutôt qu'à minuit.

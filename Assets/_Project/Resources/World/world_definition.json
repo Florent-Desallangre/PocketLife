@@ -1,0 +1,256 @@
+{
+  "world": {
+    "id": "willow_creek",
+    "name": "Willow Creek",
+    "version": "1.1.0-mvp",
+    "mvpScope": ["Z01", "Z02"],
+    "dimensions": {
+      "width": 1200,
+      "depth": 1200,
+      "unit": "meters",
+      "origin": "south_west",
+      "northAxis": "positive_z",
+      "defaultGroundY": 0
+    },
+    "coordinateConventions": {
+      "buildingPivot": "footprint_center",
+      "rotationUnit": "degrees_yaw_y",
+      "zeroDegreeFacing": "south_negative_z",
+      "positiveYawTurnsFacadeToward": "east"
+    },
+    "grid": {
+      "cellSize": 1,
+      "snapBuildings": true,
+      "snapFurniture": false
+    },
+    "interactionRadii": {
+      "door": 2.2,
+      "npcOrBoard": 3,
+      "garden": 1.8
+    },
+    "roadWidths": {
+      "primary": 12,
+      "primaryCarriageway": 7,
+      "primarySidewalk": 2.5,
+      "secondary": 7,
+      "secondaryCarriageway": 5,
+      "secondarySidewalk": 1,
+      "pedestrian": 2.5
+    },
+    "zones": [
+      {
+        "id": "Z01",
+        "name": "Quartier résidentiel",
+        "minX": 800,
+        "maxX": 1200,
+        "minZ": 800,
+        "maxZ": 1200,
+        "roads": [
+          {
+            "id": "z01_avenue_willow",
+            "kind": "primary",
+            "width": 12,
+            "points": [{ "x": 800, "z": 960 }, { "x": 1180, "z": 960 }]
+          },
+          {
+            "id": "z01_erables_west",
+            "kind": "secondary",
+            "width": 7,
+            "points": [{ "x": 860, "z": 960 }, { "x": 860, "z": 1140 }]
+          },
+          {
+            "id": "z01_erables_north",
+            "kind": "secondary",
+            "width": 7,
+            "points": [{ "x": 860, "z": 1140 }, { "x": 1120, "z": 1140 }]
+          },
+          {
+            "id": "z01_erables_east",
+            "kind": "secondary",
+            "width": 7,
+            "points": [{ "x": 1120, "z": 1140 }, { "x": 1120, "z": 960 }]
+          },
+          {
+            "id": "z01_allee_square",
+            "kind": "pedestrian",
+            "width": 2.5,
+            "points": [{ "x": 1000, "z": 1050 }, { "x": 850, "z": 954 }, { "x": 800, "z": 820 }]
+          }
+        ],
+        "buildings": [
+          {
+            "id": "b_z01_player_house",
+            "role": "Maison du joueur",
+            "x": 920, "z": 1020, "rotY": 0, "sizeX": 14, "sizeZ": 12, "height": 6.5,
+            "entryX": 920, "entryZ": 1014, "spawnX": 920, "spawnZ": 1011,
+            "interactions": ["enter", "decorate", "garden", "sleep"]
+          },
+          {
+            "id": "b_z01_house_01",
+            "role": "Maison Famille Moreau",
+            "x": 960, "z": 1020, "rotY": 0, "sizeX": 12, "sizeZ": 11, "height": 6,
+            "entryX": 960, "entryZ": 1014.5, "spawnX": 960, "spawnZ": 1012,
+            "interactions": ["knock_door", "visit_house", "talk"]
+          },
+          {
+            "id": "b_z01_house_02",
+            "role": "Maison personnes âgées",
+            "x": 1040, "z": 1020, "rotY": 0, "sizeX": 12, "sizeZ": 11, "height": 6,
+            "entryX": 1040, "entryZ": 1014.5, "spawnX": 1040, "spawnZ": 1012,
+            "interactions": ["knock_door", "visit_house", "talk"]
+          },
+          {
+            "id": "b_z01_house_03",
+            "role": "Maison témoin",
+            "x": 1080, "z": 1020, "rotY": 0, "sizeX": 13, "sizeZ": 11, "height": 6,
+            "entryX": 1080, "entryZ": 1014.5, "spawnX": 1080, "spawnZ": 1012,
+            "interactions": ["inspect", "visit_house", "buy_info"]
+          },
+          {
+            "id": "b_z01_apt_01",
+            "role": "Petit immeuble",
+            "x": 880, "z": 900, "rotY": 180, "sizeX": 18, "sizeZ": 14, "height": 9,
+            "entryX": 880, "entryZ": 907, "spawnX": 880, "spawnZ": 910,
+            "interactions": ["knock_door", "talk"]
+          },
+          {
+            "id": "b_z01_apt_02",
+            "role": "Petit immeuble",
+            "x": 930, "z": 900, "rotY": 180, "sizeX": 18, "sizeZ": 14, "height": 9,
+            "entryX": 930, "entryZ": 907, "spawnX": 930, "spawnZ": 910,
+            "interactions": ["knock_door", "talk"]
+          }
+        ],
+        "landmarks": [
+          { "id": "l_z01_park", "role": "Parc", "x": 1000, "z": 1085, "rotY": 0, "sizeX": 60, "sizeZ": 50, "height": 0, "entryX": 1000, "entryZ": 1060, "spawnX": 1000, "spawnZ": 1058 },
+          { "id": "l_z01_playground", "role": "Aire de jeux", "x": 985, "z": 1090, "rotY": 0, "sizeX": 20, "sizeZ": 16, "height": 0, "entryX": 985, "entryZ": 1082, "spawnX": 985, "spawnZ": 1080 },
+          { "id": "l_z01_bus_west", "role": "Arrêt de bus ouest", "x": 840, "z": 952, "rotY": 0, "sizeX": 6, "sizeZ": 3, "height": 3, "entryX": 840, "entryZ": 953.5, "spawnX": 840, "spawnZ": 955 },
+          { "id": "l_z01_bus_east", "role": "Arrêt de bus est", "x": 1120, "z": 952, "rotY": 0, "sizeX": 6, "sizeZ": 3, "height": 3, "entryX": 1120, "entryZ": 953.5, "spawnX": 1120, "spawnZ": 955 }
+        ],
+        "interactables": [
+          { "id": "int_z01_mailbox_01", "kind": "mailbox", "x": 923, "z": 1011, "radius": 2.2 },
+          { "id": "int_z01_mailbox_02", "kind": "mailbox", "x": 963, "z": 1012, "radius": 2.2 },
+          { "id": "int_z01_mailbox_03", "kind": "mailbox", "x": 1043, "z": 1012, "radius": 2.2 },
+          { "id": "int_z01_mailbox_04", "kind": "mailbox", "x": 1083, "z": 1012, "radius": 2.2 },
+          { "id": "int_z01_bench_01", "kind": "bench", "x": 990, "z": 1070, "radius": 2.2 },
+          { "id": "int_z01_bench_02", "kind": "bench", "x": 1010, "z": 1070, "radius": 2.2 },
+          { "id": "int_z01_bench_03", "kind": "bench", "x": 1000, "z": 1100, "radius": 2.2 },
+          { "id": "int_z01_bench_04", "kind": "bench", "x": 1018, "z": 1085, "radius": 2.2 },
+          { "id": "int_z01_garden_01", "kind": "garden", "x": 931, "z": 1020, "radius": 1.8 },
+          { "id": "int_z01_garden_02", "kind": "garden", "x": 931, "z": 1024, "radius": 1.8 }
+        ],
+        "props": [
+          { "id": "z01_lamps_south", "kind": "lamp", "fromX": 800, "toX": 1180, "z": 953, "spacing": 20 },
+          { "id": "z01_lamps_north", "kind": "lamp", "fromX": 800, "toX": 1180, "z": 967, "spacing": 20 }
+        ]
+      },
+      {
+        "id": "Z02",
+        "name": "Centre-ville",
+        "minX": 400,
+        "maxX": 800,
+        "minZ": 400,
+        "maxZ": 800,
+        "roads": [
+          { "id": "z02_stem_south", "kind": "primary", "width": 12, "points": [{ "x": 600, "z": 400 }, { "x": 600, "z": 549 }] },
+          { "id": "z02_connector_south", "kind": "primary", "width": 12, "points": [{ "x": 530, "z": 549 }, { "x": 670, "z": 549 }] },
+          { "id": "z02_bypass_west", "kind": "primary", "width": 12, "points": [{ "x": 530, "z": 549 }, { "x": 530, "z": 651 }] },
+          { "id": "z02_bypass_east", "kind": "primary", "width": 12, "points": [{ "x": 670, "z": 549 }, { "x": 670, "z": 651 }] },
+          { "id": "z02_connector_north", "kind": "primary", "width": 12, "points": [{ "x": 530, "z": 651 }, { "x": 670, "z": 651 }] },
+          { "id": "z02_stem_north", "kind": "primary", "width": 12, "points": [{ "x": 600, "z": 651 }, { "x": 600, "z": 800 }] },
+          { "id": "z02_rue_epicerie", "kind": "secondary", "width": 7, "points": [{ "x": 400, "z": 670 }, { "x": 800, "z": 670 }] },
+          { "id": "z02_esplanade_ns", "kind": "pedestrian", "width": 2.5, "points": [{ "x": 600, "z": 555 }, { "x": 600, "z": 645 }] },
+          { "id": "z02_esplanade_ew", "kind": "pedestrian", "width": 2.5, "points": [{ "x": 555, "z": 600 }, { "x": 645, "z": 600 }] }
+        ],
+        "buildings": [
+          {
+            "id": "b_z02_town_hall",
+            "role": "Mairie",
+            "x": 600, "z": 710, "rotY": 0, "sizeX": 28, "sizeZ": 18, "height": 11,
+            "entryX": 600, "entryZ": 701, "spawnX": 600, "spawnZ": 697,
+            "interactions": ["enter", "attend_event", "read_board"]
+          },
+          {
+            "id": "b_z02_cafe",
+            "role": "Café",
+            "x": 505, "z": 620, "rotY": 90, "sizeX": 16, "sizeZ": 12, "height": 6,
+            "entryX": 513, "entryZ": 620, "spawnX": 516, "spawnZ": 620,
+            "interactions": ["enter", "order_drink", "sit_table", "talk"]
+          },
+          {
+            "id": "b_z02_library",
+            "role": "Bibliothèque",
+            "x": 505, "z": 570, "rotY": 90, "sizeX": 20, "sizeZ": 14, "height": 7,
+            "entryX": 515, "entryZ": 570, "spawnX": 518, "spawnZ": 570,
+            "interactions": ["enter", "read_book", "learn_skill"]
+          },
+          {
+            "id": "b_z02_grocery_mvp",
+            "role": "Épicerie",
+            "x": 700, "z": 620, "rotY": -90, "sizeX": 16, "sizeZ": 14, "height": 6,
+            "entryX": 692, "entryZ": 620, "spawnX": 689, "spawnZ": 620,
+            "interactions": ["enter", "buy", "sell", "talk_shopkeeper"]
+          },
+          {
+            "id": "b_z02_community",
+            "role": "Bâtiment communautaire",
+            "x": 700, "z": 560, "rotY": -90, "sizeX": 22, "sizeZ": 16, "height": 8,
+            "entryX": 689, "entryZ": 560, "spawnX": 686, "spawnZ": 560,
+            "interactions": ["enter", "attend_event", "socialize"]
+          }
+        ],
+        "landmarks": [
+          { "id": "l_z02_square", "role": "Place centrale", "x": 600, "z": 600, "rotY": 0, "sizeX": 90, "sizeZ": 90, "height": 0, "entryX": 600, "entryZ": 555, "spawnX": 600, "spawnZ": 558 },
+          { "id": "l_z02_fountain", "role": "Fontaine", "x": 600, "z": 600, "rotY": 0, "sizeX": 10, "sizeZ": 10, "height": 1.2, "entryX": 600, "entryZ": 595, "spawnX": 600, "spawnZ": 592 },
+          { "id": "l_z02_bus_central", "role": "Arrêt de bus central", "x": 600, "z": 515, "rotY": 0, "sizeX": 12, "sizeZ": 4, "height": 3, "entryX": 600, "entryZ": 517, "spawnX": 600, "spawnZ": 520 }
+        ],
+        "interactables": [
+          { "id": "int_z02_board_01", "kind": "board", "x": 590, "z": 698, "radius": 3 },
+          { "id": "int_z02_cafe_table_01", "kind": "table", "x": 518, "z": 614, "radius": 2.2 },
+          { "id": "int_z02_cafe_table_02", "kind": "table", "x": 524, "z": 614, "radius": 2.2 },
+          { "id": "int_z02_cafe_table_03", "kind": "table", "x": 518, "z": 626, "radius": 2.2 },
+          { "id": "int_z02_cafe_table_04", "kind": "table", "x": 524, "z": 626, "radius": 2.2 },
+          { "id": "int_z02_bench_01", "kind": "bench", "x": 600, "z": 612, "radius": 2.2 },
+          { "id": "int_z02_bench_02", "kind": "bench", "x": 608.5, "z": 608.5, "radius": 2.2 },
+          { "id": "int_z02_bench_03", "kind": "bench", "x": 612, "z": 600, "radius": 2.2 },
+          { "id": "int_z02_bench_04", "kind": "bench", "x": 608.5, "z": 591.5, "radius": 2.2 },
+          { "id": "int_z02_bench_05", "kind": "bench", "x": 600, "z": 588, "radius": 2.2 },
+          { "id": "int_z02_bench_06", "kind": "bench", "x": 591.5, "z": 591.5, "radius": 2.2 },
+          { "id": "int_z02_bench_07", "kind": "bench", "x": 588, "z": 600, "radius": 2.2 },
+          { "id": "int_z02_bench_08", "kind": "bench", "x": 591.5, "z": 608.5, "radius": 2.2 },
+          { "id": "crossing_z02_01", "kind": "crossing", "x": 530, "z": 670, "radius": 2.2 },
+          { "id": "crossing_z02_02", "kind": "crossing", "x": 670, "z": 670, "radius": 2.2 },
+          { "id": "crossing_z02_03", "kind": "crossing", "x": 530, "z": 549, "radius": 2.2 },
+          { "id": "crossing_z02_04", "kind": "crossing", "x": 670, "z": 549, "radius": 2.2 }
+        ],
+        "props": []
+      }
+    ],
+    "links": [
+      {
+        "id": "link_corner_pass",
+        "kind": "primary",
+        "width": 12,
+        "points": [{ "x": 800, "z": 960 }, { "x": 800, "z": 670 }]
+      }
+    ],
+    "transitions": [
+      { "id": "tr_z01_to_z02", "fromZone": "Z01", "toZone": "Z02", "x": 810, "z": 810 },
+      { "id": "tr_z02_to_z01", "fromZone": "Z02", "toZone": "Z01", "x": 790, "z": 790 }
+    ],
+    "npcs": [
+      { "id": "npc_01", "profile": "Famille Moreau", "home": "b_z01_house_01", "zone": "Z01" },
+      { "id": "npc_02", "profile": "Famille Moreau", "home": "b_z01_house_01", "zone": "Z01" },
+      { "id": "npc_03", "profile": "Personne âgée", "home": "b_z01_house_02", "zone": "Z01" },
+      { "id": "npc_04", "profile": "Personne âgée", "home": "b_z01_house_02", "zone": "Z01" },
+      { "id": "npc_05", "profile": "Enfant", "home": "b_z01_house_01", "zone": "Z01" },
+      { "id": "npc_06", "profile": "Enfant", "home": "b_z01_house_01", "zone": "Z01" },
+      { "id": "npc_07", "profile": "Barista", "home": "b_z02_cafe", "zone": "Z02" },
+      { "id": "npc_08", "profile": "Épicier", "home": "b_z02_grocery_mvp", "zone": "Z02" },
+      { "id": "npc_09", "profile": "Bibliothécaire", "home": "b_z02_library", "zone": "Z02" },
+      { "id": "npc_10", "profile": "Résident", "home": "l_z01_bus_west", "zone": "Z01" },
+      { "id": "npc_11", "profile": "Résident", "home": "l_z02_bus_central", "zone": "Z02" },
+      { "id": "npc_12", "profile": "Résident", "home": "b_z02_cafe", "zone": "Z02" }
+    ]
+  }
+}
