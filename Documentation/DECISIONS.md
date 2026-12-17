@@ -1,0 +1,67 @@
+# Décisions
+
+Les choix du document maître ne sont pas redécrits ici. Ce fichier ne contient que les écarts ou les précisions prises parce que l'environnement l'imposait.
+
+## 2026-12-17 — Emplacement et nom
+
+- Le dépôt demandé est `PocketLife` : `/Users/florent/Developer/PocketLife`, remote `https://github.com/Florent-Desallangre/PocketLife.git`.
+- Le produit Unity, le nom affiché et l'identifiant de bundle restent ceux du document : `LifeSimulation`, `com.studio.lifesimulation.game`.
+- `companyName` provisoire : `Studio`, pour rester aligné avec le bundle. À remplacer avant toute distribution.
+
+## 2026-12-17 — Version Unity verrouillée
+
+- Éditeur déjà installé : **6000.3.23f1** (`09d2ecc7fb28`), dernier correctif 6000.3 présent sur la machine.
+- Écrit dans `ProjectSettings/ProjectVersion.txt`. Ne pas changer d'éditeur sans raison technique démontrée.
+
+## 2026-12-17 — Modèle de projet
+
+- Le modèle Hub « Universal 3D » de Unity 6.3 s'appelle `com.unity.template.urp-blank` 17.0.14, paquet `com.unity.template.3d-cross-platform`.
+- C'est le modèle URP retenu. Le modèle `3d-high-end` n'est pas utilisé.
+
+## 2026-12-17 — Packages
+
+Conservés, car exigés ou nécessaires au modèle mobile :
+
+- `com.unity.render-pipelines.universal` 17.0.1
+- `com.unity.inputsystem` 1.12.0
+- `com.unity.ai.navigation` 2.0.0
+- `com.unity.test-framework` 1.4.2
+- `com.unity.ugui` 2.0.0
+- `com.unity.ide.rider` 3.0.27 et `com.unity.ide.visualstudio` 2.0.22 (intégration éditeur, pas du gameplay)
+
+Ajouté :
+
+- `com.unity.cinemachine` **3.1.8**, dernière version stable publiée sur `packages.unity.com` le 17 décembre 2026. Dépendance Unity déclarée : 2022.3. Aucune dépendance URP directe. Pas une version preview.
+
+Retirés du modèle, car hors périmètre V1 :
+
+- `com.unity.collab-proxy` (le contrôle de version est Git)
+- `com.unity.visualscripting` (logique en C#)
+- `com.unity.timeline` (aucun besoin identifié)
+
+Localization et Addressables ne sont pas installés.
+
+`Packages/packages-lock.json` livré par le modèle indiquait Input System 1.8.1 alors que le manifeste demande 1.12.0. Ce verrou n'a pas été régénéré par l'éditeur (arrêt licence). Il est supprimé jusqu'à la première ouverture sous licence, qui devra le réécrire. Ne pas le réintroduire à la main.
+
+## 2026-12-17 — Joueur
+
+- Autorotation laissée active, portraits désactivés. Le téléphone peut passer de paysage gauche à paysage droit. Le portrait est refusé.
+- Résolution par défaut de la vue Game : 1920×1080, pour coller au paysage 16:9.
+- Android déjà IL2CPP et ARM64 dans le modèle. Ces valeurs sont conservées.
+- `productGUID` du modèle était nul. Une valeur fixe a été écrite pour que le projet ait un identifiant stable avant la première ouverture : `7c4e9a2b18d64f0e9b6c3a51d8e07f24`.
+
+## 2026-12-17 — IDE
+
+- Rider et Visual Studio Code ne sont pas installés.
+- L'IDE de travail est Cursor. Le champ External Script Editor sera pointé vers Cursor à la première ouverture sous licence.
+
+## 2026-12-17 — Blender
+
+- Correctif retenu : **5.2.6 LTS**, dernier fichier `blender-5.2.6-macos-arm64.dmg` publié dans `Blender5.2/` le jour de l'installation.
+- SHA-256 du DMG : `443a85db32d012141f7420a656f6eea6199a93e29fa32d306de087bb4b48abde`, identique au fichier `blender-5.2.6.sha256`.
+- `Blender --version` confirme `Blender 5.2.6 LTS`, branche `blender-v5.2-release`.
+- Blender 5.3 n'est pas installé.
+
+## 2026-12-17 — Scène du modèle
+
+- `Assets/Scenes/SampleScene.unity` reste dans les Build Settings tant que Bootstrap et Neighborhood n'existent pas. Elle sera retirée à ce moment-là.

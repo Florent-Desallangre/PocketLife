@@ -1,0 +1,33 @@
+# Plan de tests
+
+Aucun test n'est encore écrit. Cette liste reprend la section 10 du document maître. Un test n'est coché que lorsqu'il a été exécuté et que le résultat est conservé.
+
+## EditMode à créer
+
+- [ ] Horloge, changement de jour, pause, vitesses x1/x2/x3
+- [ ] Besoins : bornes 0–100 et décroissance
+- [ ] Relations : bornes et seuils
+- [ ] Portefeuille et transactions
+- [ ] Sauvegarde, chargement, fichier invalide, migration
+- [ ] Placement de meuble : collision et rotation de 90°
+- [ ] Dialogue : sélection et fallback
+- [ ] Routines PNJ
+
+## PlayMode à créer
+
+- [ ] Bootstrap
+- [ ] Changement de zone
+- [ ] Déplacement et collision
+- [ ] Interaction
+- [ ] Pause et reprise
+- [ ] Autosave et restauration
+
+## Manuel
+
+- [ ] Premier lancement et nouvelle partie
+- [ ] Reprise après fermeture
+- [ ] Perte de focus
+- [ ] Portrait refusé
+- [ ] Encoche et ratios 16:9, 19.5:9, 20:9
+- [ ] Build Android sur appareil réel
+- [ ] Build iOS lorsque le module, le certificat et un appareil sont disponibles
