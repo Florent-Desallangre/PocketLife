@@ -83,6 +83,14 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - Le modèle de projet enregistrait `m_LastMaterialVersion: 9`. L'URP intégré à Unity 6000.3 a dix étapes de mise à niveau, donc l'éditeur affiche la fenêtre « URP Material upgrade » à l'ouverture.
 - L'étape 10 ne concerne que l'émission. Les matériaux du quartier ont le drapeau « emission noire », donc leur fichier ne change pas. Seul `ProjectSettings/URPProjectSettings.asset` passe à la version 10, ce qui empêche la fenêtre de revenir.
 
+## 2026-12-17 — Salutations, pièces et sauvegarde
+
+- Approcher un voisin propose Saluer. La première fois rapporte 8 d'affinité, puis 4, 2 et 1. Un nouveau salut avant 0,1 heure de jeu ne rapporte rien. L'affinité reste entre -100 et 100. En dessous de -20, le niveau est Conflit. À partir de 10, Connaissance, de 40 Ami, de 75 Meilleur ami.
+- Chaque profil a une réplique en français. S'il n'y a pas de texte prévu, la ligne est « Bonjour. »
+- Le portefeuille commence à 500 pièces, affiché en haut à droite. Une pièce au bord du chemin en donne 20, une seule fois. L'épicerie vend un encas à 15 pièces, qui rend 40 de faim. Un achat qui passerait sous zéro est refusé.
+- La partie s'écrit en JSON, d'abord dans un fichier temporaire, puis à la place de l'enregistrement. Autosave toutes les 30 secondes, et bouton Sauver pour la copie manuelle. Au chargement, le fichier le plus récent gagne. Un JSON illisible est mis de côté.
+- Les boîtes aux lettres se regardent. Elles sont vides. Les voisins oscillent légèrement sur place.
+
 ## 2026-12-17 — Végétation du quartier
 
 - Le vertical slice visuel commence par ce qui se voit devant la maison : un chemin jusqu'à l'avenue, des arbres le long de la rue et trois arbres dans le parc.

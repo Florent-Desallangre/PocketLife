@@ -27,6 +27,12 @@ namespace LifeSimulation.Simulation
             Energy = Clamp(Energy - drain * gameHours);
         }
 
+        public void Restore(float hunger, float energy)
+        {
+            Hunger = Clamp(hunger);
+            Energy = Clamp(energy);
+        }
+
         public void Eat()
         {
             Hunger = Clamp(Hunger + MealRecovery);

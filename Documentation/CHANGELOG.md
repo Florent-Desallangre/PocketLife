@@ -24,3 +24,4 @@
 - Premier APK Android Development installé et lancé sur l'ASUS ROG Phone `ASUS_I005DA`.
 - Marche et course plus rapides. Caméra un peu plus basse, et suivi qui termine son placement derrière le personnage.
 - Chemin devant la maison, arbres le long de la rue et dans le parc, tapis et fenêtre dans la pièce.
+- Saluer un voisin, ramasser une pièce, acheter un encas à l'épicerie, lire une boîte aux lettres vide. Sauvegarde automatique et bouton Sauver.

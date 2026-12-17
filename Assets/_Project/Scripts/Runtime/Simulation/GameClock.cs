@@ -9,6 +9,7 @@ namespace LifeSimulation.Simulation
         public int Day { get; private set; }
         public int Hour { get; private set; }
         public int Minute => (int)(hourFraction * 60f);
+        public float TotalHours => (Day - 1) * HoursPerDay + Hour + hourFraction;
         public float Speed { get; private set; } = 1f;
 
         float hourFraction;

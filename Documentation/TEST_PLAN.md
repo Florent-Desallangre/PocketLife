@@ -1,6 +1,6 @@
 # Plan de tests
 
-Cette liste reprend la section 10 du document maître. Un test n'est coché que lorsqu'il a été exécuté et que le résultat est conservé. Les tests d'horloge, de besoins et de lumière du jour sont écrits. Ils n'ont pas été relancés dans l'éditeur pendant cette session.
+Cette liste reprend la section 10 du document maître. Un test n'est coché que lorsqu'il a été exécuté et que le résultat est conservé. Les tests d'horloge, de besoins, de lumière du jour, d'affinité, de portefeuille et de sauvegarde sont écrits. Ils n'ont pas été relancés dans l'éditeur pendant cette session.
 
 ## EditMode à créer
 

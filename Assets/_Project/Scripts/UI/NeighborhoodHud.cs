@@ -12,6 +12,9 @@ namespace LifeSimulation.UI
         Text timeLabel;
         Text needsLabel;
         Text speedLabel;
+        Text coinsLabel;
+        Text speechLabel;
+        float speechUntil;
         Rect lastSafeArea;
 
         void Awake()
@@ -20,7 +23,10 @@ namespace LifeSimulation.UI
             safeArea = CreateSafeArea();
             timeLabel = CreateTimeLabel(safeArea);
             CreateSpeedButton(safeArea);
+            CreateSaveButton(safeArea);
             needsLabel = CreateNeedsLabel(safeArea);
+            coinsLabel = CreateCoinsLabel(safeArea);
+            speechLabel = CreateSpeechLabel(safeArea);
             ApplySafeArea();
             RefreshLabels();
             if (GetComponent<HomeVisitPrompt>() == null)
@@ -65,6 +71,39 @@ namespace LifeSimulation.UI
             {
                 speedLabel.text = "Temps  " + simulation.Clock.SpeedLabel();
             }
+
+            if (coinsLabel != null && simulation.Wallet != null)
+            {
+                coinsLabel.text = simulation.Wallet.FormatLabel();
+            }
+
+            if (speechLabel != null && speechUntil > 0f && Time.unscaledTime > speechUntil)
+            {
+                speechLabel.text = "";
+                speechUntil = 0f;
+            }
+        }
+
+        public void ShowSpeech(string line)
+        {
+            if (speechLabel == null)
+            {
+                return;
+            }
+
+            speechLabel.text = line;
+            speechUntil = Time.unscaledTime + 4.5f;
+        }
+
+        void SaveGame()
+        {
+            if (simulation == null)
+            {
+                return;
+            }
+
+            simulation.SaveManual();
+            ShowSpeech("Partie sauvée.");
         }
 
         void CycleSpeed()
@@ -164,6 +203,86 @@ namespace LifeSimulation.UI
             speedLabel.color = Color.white;
             speedLabel.raycastTarget = false;
             speedLabel.text = "Temps  x1";
+        }
+
+        void CreateSaveButton(RectTransform parent)
+        {
+            var buttonObject = new GameObject("SaveGame", typeof(RectTransform), typeof(Image), typeof(Button));
+            var rect = buttonObject.GetComponent<RectTransform>();
+            rect.SetParent(parent, false);
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2(264f, -104f);
+            rect.sizeDelta = new Vector2(180f, 64f);
+
+            var image = buttonObject.GetComponent<Image>();
+            image.sprite = WhiteSprite();
+            image.color = new Color(0.16f, 0.2f, 0.24f, 0.82f);
+            buttonObject.GetComponent<Button>().onClick.AddListener(SaveGame);
+
+            var labelObject = new GameObject("Label", typeof(RectTransform));
+            var labelRect = labelObject.GetComponent<RectTransform>();
+            labelRect.SetParent(rect, false);
+            labelRect.anchorMin = Vector2.zero;
+            labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = Vector2.zero;
+            labelRect.offsetMax = Vector2.zero;
+
+            var label = labelObject.AddComponent<Text>();
+            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.fontSize = 32;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.color = Color.white;
+            label.raycastTarget = false;
+            label.text = "Sauver";
+        }
+
+        static Text CreateCoinsLabel(RectTransform parent)
+        {
+            var labelObject = new GameObject("CoinsLabel", typeof(RectTransform));
+            var rect = labelObject.GetComponent<RectTransform>();
+            rect.SetParent(parent, false);
+            rect.anchorMin = new Vector2(1f, 1f);
+            rect.anchorMax = new Vector2(1f, 1f);
+            rect.pivot = new Vector2(1f, 1f);
+            rect.anchoredPosition = new Vector2(-28f, -28f);
+            rect.sizeDelta = new Vector2(420f, 72f);
+
+            var label = labelObject.AddComponent<Text>();
+            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.fontSize = 36;
+            label.alignment = TextAnchor.MiddleRight;
+            label.color = Color.white;
+            label.raycastTarget = false;
+            label.text = new Wallet().FormatLabel();
+            var shadow = labelObject.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0f, 0f, 0f, 0.8f);
+            shadow.effectDistance = new Vector2(2f, -2f);
+            return label;
+        }
+
+        static Text CreateSpeechLabel(RectTransform parent)
+        {
+            var labelObject = new GameObject("SpeechLabel", typeof(RectTransform));
+            var rect = labelObject.GetComponent<RectTransform>();
+            rect.SetParent(parent, false);
+            rect.anchorMin = new Vector2(0.5f, 0f);
+            rect.anchorMax = new Vector2(0.5f, 0f);
+            rect.pivot = new Vector2(0.5f, 0f);
+            rect.anchoredPosition = new Vector2(0f, 250f);
+            rect.sizeDelta = new Vector2(760f, 120f);
+
+            var label = labelObject.AddComponent<Text>();
+            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.fontSize = 32;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.color = Color.white;
+            label.raycastTarget = false;
+            var shadow = labelObject.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0f, 0f, 0f, 0.85f);
+            shadow.effectDistance = new Vector2(2f, -2f);
+            return label;
         }
 
         static Text CreateNeedsLabel(RectTransform parent)

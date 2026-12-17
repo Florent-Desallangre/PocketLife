@@ -12,6 +12,7 @@ namespace LifeSimulation.UI
         const string HouseId = "b_z01_player_house";
 
         readonly List<Vector3> closedDoors = new List<Vector3>();
+        readonly List<string> closedDoorIds = new List<string>();
         Place house;
         float radius = 2.2f;
         bool inside;
@@ -20,6 +21,12 @@ namespace LifeSimulation.UI
         Text label;
         Transform player;
         NeighborhoodSimulation simulation;
+        NeighborhoodHud hud;
+        NpcPresence[] neighbors = System.Array.Empty<NpcPresence>();
+        CoinPickup[] pickups = System.Array.Empty<CoinPickup>();
+        Mailbox[] mailboxes = System.Array.Empty<Mailbox>();
+        NpcPresence greetTarget;
+        CoinPickup coinTarget;
 
         void Awake()
         {
@@ -52,6 +59,11 @@ namespace LifeSimulation.UI
                 return;
             }
 
+            neighbors = FindObjectsByType<NpcPresence>(FindObjectsSortMode.None);
+            pickups = FindObjectsByType<CoinPickup>(FindObjectsSortMode.None);
+            mailboxes = FindObjectsByType<Mailbox>(FindObjectsSortMode.None);
+            hud = GetComponent<NeighborhoodHud>();
+
             foreach (var zone in world.zones)
             {
                 if (zone.buildings == null)
@@ -67,6 +79,7 @@ namespace LifeSimulation.UI
                     }
 
                     closedDoors.Add(new Vector3(place.entryX, 0f, place.entryZ));
+                    closedDoorIds.Add(place.id);
                 }
             }
         }
@@ -122,29 +135,103 @@ namespace LifeSimulation.UI
                 return;
             }
 
-            if (DoorRange.Contains(player.position, house.entryX, house.entryZ, radius))
+            var best = float.PositiveInfinity;
+            var caption = "";
+            var choice = 0;
+            greetTarget = null;
+            coinTarget = null;
+            Offer(player.position, new Vector3(house.entryX, 0f, house.entryZ), radius, 4, "Entrer", ref best, ref caption, ref choice);
+            for (var index = 0; index < closedDoors.Count; index++)
             {
-                Show(true, "Entrer");
-                if (activate)
+                var shop = closedDoorIds[index] == "b_z02_grocery_mvp";
+                Offer(player.position, closedDoors[index], radius, shop ? 9 : 5, shop ? "Acheter" : "Fermé", ref best, ref caption, ref choice);
+            }
+
+            foreach (var npc in neighbors)
+            {
+                if (npc == null)
                 {
-                    inside = true;
-                    Teleport(PlayerHome.InsideSpawn);
+                    continue;
                 }
 
+                Consider(npc.transform.position, 3f, 6, "Saluer", ref best, ref caption, ref choice, () => greetTarget = npc);
+            }
+
+            foreach (var mailbox in mailboxes)
+            {
+                if (mailbox == null)
+                {
+                    continue;
+                }
+
+                Consider(mailbox.transform.position, radius, 8, "Regarder", ref best, ref caption, ref choice, () => { });
+            }
+
+            foreach (var pickup in pickups)
+            {
+                if (pickup == null || !pickup.gameObject.activeInHierarchy)
+                {
+                    continue;
+                }
+
+                var coin = pickup;
+                Consider(coin.transform.position, 1.8f, 7, "Ramasser", ref best, ref caption, ref choice, () => coinTarget = coin);
+            }
+
+            Show(choice != 0, caption);
+            if (choice == 0 || !activate)
+            {
                 return;
             }
 
-            var closed = false;
-            foreach (var door in closedDoors)
+            if (choice == 4)
             {
-                if (DoorRange.Contains(player.position, door.x, door.z, radius))
+                inside = true;
+                Teleport(PlayerHome.InsideSpawn);
+            }
+            else if (choice == 6 && simulation != null && greetTarget != null)
+            {
+                var result = simulation.Greet(greetTarget.NpcId, greetTarget.Profile);
+                if (hud != null)
                 {
-                    closed = true;
-                    break;
+                    hud.ShowSpeech(result.Line + "\n" + result.Level);
                 }
             }
+            else if (choice == 9 && simulation != null && hud != null)
+            {
+                hud.ShowSpeech(simulation.BuySnack() ? "Tu manges un encas.\n-15 pièces" : "Pas assez de pièces.");
+            }
+            else if (choice == 8 && hud != null)
+            {
+                hud.ShowSpeech("La boîte est vide.");
+            }
+            else if (choice == 7 && simulation != null && coinTarget != null && simulation.Collect(coinTarget.PickupId, CoinPickup.Value))
+            {
+                coinTarget.gameObject.SetActive(false);
+                if (hud != null)
+                {
+                    hud.ShowSpeech("+20 pièces");
+                }
+            }
+        }
 
-            Show(closed, "Fermé");
+        void Consider(Vector3 point, float reach, int id, string name, ref float best, ref string caption, ref int choice, System.Action select)
+        {
+            if (!DoorRange.Contains(player.position, point.x, point.z, reach))
+            {
+                return;
+            }
+
+            var dx = player.position.x - point.x;
+            var dz = player.position.z - point.z;
+            var distance = dx * dx + dz * dz;
+            if (distance < best)
+            {
+                best = distance;
+                caption = name;
+                choice = id;
+                select();
+            }
         }
 
         static void Offer(Vector3 playerPosition, Vector3 point, float reach, int id, string name, ref float best, ref string caption, ref int choice)

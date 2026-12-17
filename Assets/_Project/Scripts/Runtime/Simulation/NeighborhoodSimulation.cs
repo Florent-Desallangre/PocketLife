@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.IO;
 using LifeSimulation.Input;
 using UnityEngine;
 
@@ -6,16 +8,29 @@ namespace LifeSimulation.Simulation
     [DefaultExecutionOrder(20)]
     public sealed class NeighborhoodSimulation : MonoBehaviour
     {
+        public const float AutosaveSeconds = 30f;
+
         public GameClock Clock { get; private set; }
         public Needs Needs { get; private set; }
+        public Relations Relations { get; private set; }
+        public Wallet Wallet { get; private set; }
 
         GameplayInput input;
+        readonly List<string> collected = new List<string>();
+        string autoPath;
+        string manualPath;
+        float autosaveTimer;
 
         void Awake()
         {
             Clock = new GameClock();
             Needs = new Needs();
+            Relations = new Relations();
+            Wallet = new Wallet();
             input = GetComponent<GameplayInput>();
+            autoPath = Path.Combine(Application.persistentDataPath, "autosave.json");
+            manualPath = Path.Combine(Application.persistentDataPath, "manual.json");
+            Load();
             if (GetComponent<DayNightLight>() == null)
             {
                 gameObject.AddComponent<DayNightLight>();
@@ -31,14 +46,35 @@ namespace LifeSimulation.Simulation
 
             var hours = Clock.Advance(Time.unscaledDeltaTime);
             Needs.Tick(hours, input != null && input.Sprint);
+            autosaveTimer += Time.unscaledDeltaTime;
+            if (autosaveTimer >= AutosaveSeconds)
+            {
+                autosaveTimer = 0f;
+                Write(autoPath);
+            }
+        }
+
+        public bool BuySnack()
+        {
+            if (Wallet == null || Needs == null || !Wallet.TrySpend(15))
+            {
+                return false;
+            }
+
+            Needs.Eat();
+            Write(autoPath);
+            return true;
         }
 
         public void Eat()
         {
-            if (Needs != null)
+            if (Needs == null)
             {
-                Needs.Eat();
+                return;
             }
+
+            Needs.Eat();
+            Write(autoPath);
         }
 
         public void Sleep()
@@ -50,6 +86,119 @@ namespace LifeSimulation.Simulation
 
             Needs.Sleep();
             Clock.AdvanceGameHours(Needs.SleepHours);
+            Write(autoPath);
+        }
+
+        public GreetResult Greet(string id, string profile)
+        {
+            var result = Relations.Greet(id, profile, Clock.TotalHours);
+            if (result.Gained)
+            {
+                Write(autoPath);
+            }
+
+            return result;
+        }
+
+        public bool IsCollected(string id)
+        {
+            return !string.IsNullOrEmpty(id) && collected.Contains(id);
+        }
+
+        public bool Collect(string id, int value)
+        {
+            if (IsCollected(id))
+            {
+                return false;
+            }
+
+            collected.Add(id);
+            Wallet.Receive(value);
+            Write(autoPath);
+            return true;
+        }
+
+        public void SaveManual()
+        {
+            var json = Capture().ToJson();
+            SaveFiles.WriteAtomic(manualPath, json);
+            SaveFiles.WriteAtomic(autoPath, json);
+        }
+
+        void Load()
+        {
+            var data = ReadBest();
+            if (data == null)
+            {
+                return;
+            }
+
+            Clock = new GameClock(data.day, data.hour, data.minute);
+            Clock.SetSpeed(data.clockSpeed);
+            Needs.Restore(data.hunger, data.energy);
+            Wallet.Restore(data.coins);
+            Relations.Import(data.relations);
+            collected.Clear();
+            if (data.collected != null)
+            {
+                foreach (var id in data.collected)
+                {
+                    if (!string.IsNullOrEmpty(id))
+                    {
+                        collected.Add(id);
+                    }
+                }
+            }
+        }
+
+        SavedGame ReadBest()
+        {
+            var auto = ReadSlot(autoPath);
+            var manual = ReadSlot(manualPath);
+            if (auto == null)
+            {
+                return manual;
+            }
+
+            if (manual == null)
+            {
+                return auto;
+            }
+
+            return File.GetLastWriteTimeUtc(manualPath) > File.GetLastWriteTimeUtc(autoPath) ? manual : auto;
+        }
+
+        SavedGame ReadSlot(string path)
+        {
+            var json = SaveFiles.ReadText(path);
+            var data = SavedGame.FromJson(json);
+            if (json != null && data == null)
+            {
+                SaveFiles.Quarantine(path);
+            }
+
+            return data;
+        }
+
+        void Write(string path)
+        {
+            SaveFiles.WriteAtomic(path, Capture().ToJson());
+        }
+
+        SavedGame Capture()
+        {
+            return new SavedGame
+            {
+                day = Clock.Day,
+                hour = Clock.Hour,
+                minute = Clock.Minute,
+                hunger = Needs.Hunger,
+                energy = Needs.Energy,
+                clockSpeed = Clock.Speed,
+                coins = Wallet.Coins,
+                relations = Relations.Export(),
+                collected = collected.ToArray()
+            };
         }
     }
 }

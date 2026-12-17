@@ -285,6 +285,11 @@ namespace LifeSimulation.World
                 }
 
                 Paint(box, item.kind == "crossing" ? crossing : material);
+                if (item.kind == "mailbox")
+                {
+                    box.AddComponent<Mailbox>();
+                }
+
                 MarkTransient(box);
             }
         }
@@ -343,6 +348,9 @@ namespace LifeSimulation.World
                 }
 
                 var body = ChibiAvatar.Create(parent, npc.id, material, new Vector3(home.spawnX + slot * 1.3f, 0f, home.spawnZ));
+                var presence = body.AddComponent<NpcPresence>();
+                presence.NpcId = npc.id;
+                presence.Profile = npc.profile;
                 MarkTransient(body);
             }
         }
@@ -380,6 +388,35 @@ namespace LifeSimulation.World
             {
                 PlaceTree(parent, new Vector3(tree.x, 0f, tree.y), trunk, leaf);
             }
+
+            for (var z = avenueNorth + 8f; z < StreetDressing.PathEndZ - 4f; z += 8f)
+            {
+                PlaceBush(parent, new Vector3(StreetDressing.PlayerDoorX - 2.6f, 0f, z), leafAlt);
+                PlaceBush(parent, new Vector3(StreetDressing.PlayerDoorX + 2.6f, 0f, z), leaf);
+            }
+
+            var coin = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            coin.name = "coin_yard";
+            coin.transform.SetParent(parent, false);
+            coin.transform.position = new Vector3(923.6f, 0.16f, 1004f);
+            coin.transform.localScale = new Vector3(0.42f, 0.05f, 0.42f);
+            RemoveCollider(coin);
+            Paint(coin, MaterialOf(new Color(0.93f, 0.78f, 0.28f)));
+            var pickup = coin.AddComponent<CoinPickup>();
+            pickup.PickupId = "coin_yard";
+            MarkTransient(coin);
+        }
+
+        static void PlaceBush(Transform parent, Vector3 position, Material leaf)
+        {
+            var bush = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            bush.name = "Bush";
+            bush.transform.SetParent(parent, false);
+            bush.transform.position = position + new Vector3(0f, 0.28f, 0f);
+            bush.transform.localScale = new Vector3(0.9f, 0.55f, 0.9f);
+            RemoveCollider(bush);
+            Paint(bush, leaf);
+            MarkTransient(bush);
         }
 
         static void PlaceTree(Transform parent, Vector3 position, Material trunk, Material leaf)

@@ -38,6 +38,9 @@ Dernière mise à jour : 17 décembre 2026.
 - Contrôles : clavier/souris via Input System, joystick virtuel en bas à gauche, zone de regard à droite, bouton Courir.
 - Horloge : une minute réelle = une heure de jeu, indépendante de `timeScale`. Le quartier commence au jour 1, 08:00. Le bouton Temps en haut à gauche passe par x1, x2, x3 et Pause.
 - Besoins : faim 80 et énergie 90 au départ, affichées sous l'heure. Elles baissent avec le temps. Dans la maison, Dormir avance de 8 heures et remplit l'énergie. Manger rend 40 de faim. La lumière du soleil suit l'heure.
+- Portefeuille : 500 pièces en haut à droite. Une pièce dans le jardin en ajoute 20, une seule fois. À l'épicerie, Acheter dépense 15 pièces pour un encas.
+- Voisins : Saluer à moins de 3 m. L'affinité monte moins à chaque salut, avec un court délai. La réplique s'affiche au centre. La boîte aux lettres dit qu'elle est vide.
+- Sauvegarde : automatique toutes les 30 secondes, et bouton Sauver. Heure, besoins, pièces, affinités et objet ramassé reviennent au prochain Play.
 - Monde Willow Creek : le plan est dans `Assets/_Project/Resources/World/world_definition.json`. Au Play, les deux zones (résidentiel 800–1200, centre-ville 400–800) apparaissent en volumes. Le joueur apparaît devant sa maison, au point (920, 1015.53). La maison fait 5,75 m de large, cinq largeurs de personnage. Un chemin mène à l'avenue, avec des arbres le long de la rue et dans le parc. Le bouton Entrer (touche E) ouvre une pièce avec un lit, une table, un tapis et une fenêtre ; Sortir ramène devant la porte.
 - Pour essayer : ouvrir le projet et lancer la scène Bootstrap.
 
@@ -55,11 +58,11 @@ Dernière mise à jour : 17 décembre 2026.
 ## À résoudre
 
 - L'essai sur le ROG Phone a trouvé la marche et la caméra nettement mieux. Les 30 FPS ne sont pas mesurés. Pas de nouveau build téléphone pour l'instant.
-- Pas encore de NavMesh ni de passage entre scènes. Les deux zones sont dans Neighborhood. Seule la maison du joueur a un intérieur, une pièce unique. Les autres portes affichent Fermé.
+- Pas encore de NavMesh ni de passage entre scènes. Les deux zones sont dans Neighborhood. Seule la maison du joueur a un intérieur, une pièce unique. L'épicerie vend un encas. Les autres portes affichent Fermé.
 
 ## Prochaine étape
 
-Continuer le vertical slice visuel dans l'éditeur : mobilier de rue et matières. La mesure des 30 FPS sur le téléphone attend un prochain build.
+Jouer depuis Bootstrap : saluer un voisin, ramasser la pièce du jardin, acheter un encas, puis Sauver et relancer pour vérifier que les pièces et l'affinité reviennent. Les tests EditMode de ce tour sont écrits, pas encore lancés dans Unity. La mesure des 30 FPS attend un prochain build.
 
 ## Intervention utilisateur
 
