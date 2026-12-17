@@ -22,3 +22,4 @@
 - Emprises des bâtiments ramenées au gabarit du personnage : la maison du joueur fait cinq largeurs. Sa porte ouvre une pièce, les autres entrées affichent Fermé.
 - Horloge en pause, x1, x2 et x3. La lumière suit l'heure. Faim et énergie s'affichent. Dans la maison, Dormir et Manger agissent sur ces jauges.
 - Premier APK Android Development installé et lancé sur l'ASUS ROG Phone `ASUS_I005DA`.
+- Marche et course plus rapides. Caméra un peu plus basse, et suivi qui termine son placement derrière le personnage.

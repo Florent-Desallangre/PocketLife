@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d1a83fab077848299ca24512394b4bf, type: 3}
   m_Name: LocomotionSettings
   m_EditorClassIdentifier: LifeSimulation.Runtime::LifeSimulation.Characters.LocomotionSettings
-  WalkSpeed: 3.5
-  RunSpeed: 5.2
-  SpeedSmoothTime: 0.2
+  WalkSpeed: 5.2
+  RunSpeed: 7.6
+  SpeedSmoothTime: 0.12
   RotationSmoothTime: 0.12
   Gravity: -20

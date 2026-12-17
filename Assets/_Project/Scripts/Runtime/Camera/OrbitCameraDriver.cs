@@ -12,6 +12,8 @@ namespace LifeSimulation.Cameras
         [SerializeField] GameplayInput input;
         [SerializeField] CinemachineOrbitalFollow orbital;
 
+        bool alignBehindPlayer;
+
         void Awake()
         {
             if (orbital == null)
@@ -49,6 +51,8 @@ namespace LifeSimulation.Cameras
             var tracker = orbital.TrackerSettings;
             tracker.BindingMode = BindingMode.WorldSpace;
             tracker.PositionDamping = Vector3.one * settings.PositionDamping;
+            tracker.RotationDamping = Vector3.one * settings.PositionDamping;
+            tracker.QuaternionDamping = settings.PositionDamping;
             orbital.TrackerSettings = tracker;
 
             var horizontal = orbital.HorizontalAxis;
@@ -87,8 +91,9 @@ namespace LifeSimulation.Cameras
             if (composer != null)
             {
                 var composition = composer.Composition;
-                composition.ScreenPosition = new Vector2(0f, -0.12f);
+                composition.ScreenPosition = new Vector2(0f, -0.02f);
                 composer.Composition = composition;
+                composer.Damping = new Vector2(0.12f, 0.12f);
             }
 
             var deoccluder = GetComponent<CinemachineDeoccluder>();
@@ -110,6 +115,7 @@ namespace LifeSimulation.Cameras
             var look = input.LookPixels;
             if (look.sqrMagnitude > 0.0001f)
             {
+                alignBehindPlayer = false;
                 horizontal.Value += look.x * settings.SensitivityDegreesPerPixel;
                 vertical.Value = OrbitCameraMath.ApplyLookPitch(
                     vertical.Value,
@@ -118,13 +124,16 @@ namespace LifeSimulation.Cameras
                     settings.MinPitch,
                     settings.MaxPitch);
             }
-            else if (input.Move.sqrMagnitude > 0.0001f && orbital.FollowTarget != null)
+            else if (orbital.FollowTarget != null && (input.Move.sqrMagnitude > 0.0001f || alignBehindPlayer))
             {
+                var desiredYaw = orbital.FollowTarget.eulerAngles.y;
                 horizontal.Value = OrbitCameraMath.FollowYaw(
                     horizontal.Value,
-                    orbital.FollowTarget.eulerAngles.y,
+                    desiredYaw,
                     settings.FollowYawSmoothTime,
                     Time.deltaTime);
+                var remaining = Mathf.Abs(Mathf.DeltaAngle(horizontal.Value, desiredYaw));
+                alignBehindPlayer = input.Move.sqrMagnitude > 0.0001f || remaining > 0.75f;
             }
 
             orbital.HorizontalAxis = horizontal;

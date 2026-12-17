@@ -15,10 +15,10 @@ MonoBehaviour:
   Distance: 18
   MinDistance: 12
   MaxDistance: 26
-  InitialPitch: 42
-  MinPitch: 32
-  MaxPitch: 55
+  InitialPitch: 34
+  MinPitch: 24
+  MaxPitch: 48
   SensitivityDegreesPerPixel: 0.15
   FieldOfView: 40
-  PositionDamping: 0.15
-  FollowYawSmoothTime: 0.5
+  PositionDamping: 0.25
+  FollowYawSmoothTime: 0.22

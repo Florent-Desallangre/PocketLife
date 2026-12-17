@@ -83,6 +83,12 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - Le modèle de projet enregistrait `m_LastMaterialVersion: 9`. L'URP intégré à Unity 6000.3 a dix étapes de mise à niveau, donc l'éditeur affiche la fenêtre « URP Material upgrade » à l'ouverture.
 - L'étape 10 ne concerne que l'émission. Les matériaux du quartier ont le drapeau « emission noire », donc leur fichier ne change pas. Seul `ProjectSettings/URPProjectSettings.asset` passe à la version 10, ce qui empêche la fenêtre de revenir.
 
+## 2026-12-17 — Vitesse et caméra après essai sur le ROG Phone
+
+- La marche passe de 3,5 à 5,2 m/s, la course de 5,2 à 7,6 m/s. L'essai sur le téléphone trouvait le déplacement trop lent pour la taille des maisons.
+- Le pitch de départ passe de 42° à 34°. Le personnage est recentré dans l'image. L'essai trouvait la caméra un peu trop haute.
+- Le suivi ne s'arrête plus au milieu d'un virage quand le stick revient au centre. Le cadrage n'ajoute plus une demi-seconde de retard par-dessus l'orbite.
+
 ## 2026-12-17 — Premier build Android
 
 - Build Development, ARM64, IL2CPP, signature debug. Pas d'AAB et pas de keystore de publication.
