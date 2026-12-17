@@ -24,6 +24,8 @@ namespace LifeSimulation.Cameras
                 settings = ScriptableObject.CreateInstance<CameraSettings>();
                 Debug.LogError("CameraSettings manquant sur la caméra. Les valeurs par défaut sont utilisées.", this);
             }
+
+            ApplyRestPose();
         }
 
         public void Initialize(CameraSettings cameraSettings, GameplayInput gameplayInput, CinemachineOrbitalFollow orbitalFollow)
@@ -72,6 +74,28 @@ namespace LifeSimulation.Cameras
             radial.Wrap = false;
             radial.Recentering.Enabled = false;
             orbital.RadialAxis = radial;
+
+            var vcam = GetComponent<CinemachineCamera>();
+            if (vcam != null)
+            {
+                var lens = vcam.Lens;
+                lens.FieldOfView = settings.FieldOfView;
+                vcam.Lens = lens;
+            }
+
+            var composer = GetComponent<CinemachineRotationComposer>();
+            if (composer != null)
+            {
+                var composition = composer.Composition;
+                composition.ScreenPosition = new Vector2(0f, -0.12f);
+                composer.Composition = composition;
+            }
+
+            var deoccluder = GetComponent<CinemachineDeoccluder>();
+            if (deoccluder != null)
+            {
+                deoccluder.MinimumDistanceFromTarget = settings.MinDistance;
+            }
         }
 
         void Update()

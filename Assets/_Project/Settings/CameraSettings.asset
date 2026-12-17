@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cedd487ebab7347ed8ab4c2b49aa948b, type: 3}
   m_Name: CameraSettings
   m_EditorClassIdentifier: LifeSimulation.Runtime::LifeSimulation.Cameras.CameraSettings
-  Distance: 7.5
-  MinDistance: 5
-  MaxDistance: 10
-  InitialPitch: 35
-  MinPitch: 25
+  Distance: 18
+  MinDistance: 12
+  MaxDistance: 26
+  InitialPitch: 42
+  MinPitch: 32
   MaxPitch: 55
   SensitivityDegreesPerPixel: 0.15
-  FieldOfView: 45
+  FieldOfView: 40
   PositionDamping: 0.15
   FollowYawSmoothTime: 0.5

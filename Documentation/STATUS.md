@@ -34,7 +34,7 @@ Dernière mise à jour : 17 décembre 2026.
 
 - Scènes `Bootstrap` et `Neighborhood` dans le build. Bootstrap charge le quartier.
 - Personnage capsule, CharacterController 1,8 m / rayon 0,3 m, marche 3,5 m/s, course 5,2 m/s.
-- Caméra Cinemachine : distance 7,5 m, pitch 25–55°, FOV 45°, évitement d'obstacles. En marchant, elle se replace derrière le personnage.
+- Caméra Cinemachine : distance 18 m, pitch 32–55°, FOV 40°. En marchant, elle se replace derrière le personnage.
 - Contrôles : clavier/souris via Input System, joystick virtuel en bas à gauche, zone de regard à droite, bouton Courir.
 - Horloge : une minute réelle = une heure de jeu. Le quartier commence au jour 1, 08:00, affiché en haut à gauche.
 - Monde Willow Creek : le plan est dans `Assets/_Project/Resources/World/world_definition.json`. Au Play, les deux zones (résidentiel 800–1200, centre-ville 400–800) apparaissent en volumes. Le joueur apparaît devant sa maison, au point (920, 1011).

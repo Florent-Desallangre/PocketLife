@@ -83,6 +83,11 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - Le modèle de projet enregistrait `m_LastMaterialVersion: 9`. L'URP intégré à Unity 6000.3 a dix étapes de mise à niveau, donc l'éditeur affiche la fenêtre « URP Material upgrade » à l'ouverture.
 - L'étape 10 ne concerne que l'émission. Les matériaux du quartier ont le drapeau « emission noire », donc leur fichier ne change pas. Seul `ProjectSettings/URPProjectSettings.asset` passe à la version 10, ce qui empêche la fenêtre de revenir.
 
+## 2026-12-17 — Cadrage façon Animal Crossing
+
+- La caméra du bloc était à 5 m et presque à hauteur d'homme. Elle passe à 18 m, avec un pitch de 42° et un champ de 40°, pour montrer la maison et la rue. Elle ne se rapproche pas en dessous de 12 m.
+- Les empreintes du plan ne bougent pas. L'affichage, lui, est ramassé : murs bas, toit débordant, porte à taille de personnage. Le joueur et les PNJ ont un corps large et une grosse tête. Boîtes aux lettres, bancs et lampadaires sont plus épais pour rester lisibles à cette distance.
+
 ## 2026-12-17 — Plan Willow Creek
 
 - L'origine est le coin sud-ouest. X va vers l'est, Z vers le nord, le sol est à Y = 0. Un mètre vaut une unité.

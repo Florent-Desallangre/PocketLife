@@ -1,3 +1,4 @@
+using LifeSimulation.Characters;
 using UnityEngine;
 
 namespace LifeSimulation.World
@@ -49,6 +50,7 @@ namespace LifeSimulation.World
             var water = MaterialOf(new Color(0.42f, 0.66f, 0.78f));
             var busStop = MaterialOf(new Color(0.86f, 0.74f, 0.28f));
             var prop = MaterialOf(new Color(0.55f, 0.48f, 0.38f));
+            var roof = MaterialOf(new Color(0.62f, 0.32f, 0.28f));
             var person = MaterialOf(new Color(0.35f, 0.45f, 0.62f));
 
             CreatePlane(root.transform, "Terrain", new Vector3(world.dimensions.width * 0.5f, 0f, world.dimensions.depth * 0.5f), new Vector3(world.dimensions.width, world.dimensions.depth), terrain, true);
@@ -60,8 +62,8 @@ namespace LifeSimulation.World
                     var tint = zone.id == "Z02" ? town : residential;
                     CreatePlane(root.transform, zone.id, new Vector3((zone.minX + zone.maxX) * 0.5f, 0.01f, (zone.minZ + zone.maxZ) * 0.5f), new Vector3(zone.maxX - zone.minX, zone.maxZ - zone.minZ), tint, false);
                     BuildRoads(root.transform, zone.roads, primary, secondary, path);
-                    BuildPlaces(root.transform, zone.landmarks, house, neighbor, shop, civic, park, water, busStop);
-                    BuildPlaces(root.transform, zone.buildings, house, neighbor, shop, civic, park, water, busStop);
+                    BuildPlaces(root.transform, zone.landmarks, house, neighbor, shop, civic, park, water, busStop, roof);
+                    BuildPlaces(root.transform, zone.buildings, house, neighbor, shop, civic, park, water, busStop, roof);
                     BuildInteractables(root.transform, zone.interactables, prop, path);
                     BuildProps(root.transform, zone.props, prop);
                 }
@@ -115,7 +117,7 @@ namespace LifeSimulation.World
             }
         }
 
-        static void BuildPlaces(Transform parent, Place[] places, Material home, Material neighbor, Material shop, Material civic, Material park, Material water, Material busStop)
+        static void BuildPlaces(Transform parent, Place[] places, Material home, Material neighbor, Material shop, Material civic, Material park, Material water, Material busStop, Material roofMaterial)
         {
             if (places == null)
             {
@@ -124,31 +126,81 @@ namespace LifeSimulation.World
 
             foreach (var place in places)
             {
-                var surface = place.height <= 0.2f;
-                var cube = GameObject.CreatePrimitive(surface ? PrimitiveType.Cube : PrimitiveType.Cube);
+                var surface = !place.id.StartsWith("b_") && place.height <= 1.3f && !place.id.Contains("bus");
+                var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 cube.name = place.id;
                 cube.transform.SetParent(parent, false);
-                var height = surface ? 0.04f : place.height;
-                var lift = surface ? 0.03f : height * 0.5f + 0.05f;
+                var wall = surface ? 0.04f : StyledWallHeight(place);
+                var lift = surface ? 0.03f : wall * 0.5f + 0.05f;
                 cube.transform.position = new Vector3(place.x, lift, place.z);
-                cube.transform.localScale = new Vector3(place.sizeX, height, place.sizeZ);
+                cube.transform.localScale = new Vector3(place.sizeX, wall, place.sizeZ);
                 if (surface)
                 {
                     RemoveCollider(cube);
                 }
 
-                Paint(cube, MaterialFor(place, home, neighbor, shop, civic, park, water, busStop));
+                var walls = MaterialFor(place, home, neighbor, shop, civic, park, water, busStop);
+                Paint(cube, walls);
                 MarkTransient(cube);
+
+                if (!surface)
+                {
+                    var roofHeight = wall * 0.5f;
+                    var roof = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    roof.name = place.id + "_roof";
+                    roof.transform.SetParent(parent, false);
+                    roof.transform.position = new Vector3(place.x, wall + roofHeight * 0.5f + 0.05f, place.z);
+                    roof.transform.localScale = new Vector3(place.sizeX * 1.12f, roofHeight, place.sizeZ * 1.12f);
+                    RemoveCollider(roof);
+                    Paint(roof, place.id.Contains("bus") ? busStop : roofMaterial);
+                    MarkTransient(roof);
+
+                    var door = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    door.name = place.id + "_door";
+                    door.transform.SetParent(parent, false);
+                    var towardCenter = new Vector3(place.x - place.entryX, 0f, place.z - place.entryZ);
+                    if (towardCenter.sqrMagnitude < 0.01f)
+                    {
+                        towardCenter = Vector3.forward;
+                    }
+
+                    door.transform.position = new Vector3(place.entryX, 1.05f, place.entryZ) + towardCenter.normalized * 0.2f;
+                    door.transform.rotation = Quaternion.LookRotation(towardCenter.normalized, Vector3.up);
+                    door.transform.localScale = new Vector3(1.5f, 2.05f, 0.22f);
+                    RemoveCollider(door);
+                    Paint(door, civic);
+                    MarkTransient(door);
+                }
 
                 var step = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 step.name = place.id + "_entry";
                 step.transform.SetParent(parent, false);
-                step.transform.position = new Vector3(place.entryX, 0.08f, place.entryZ);
-                step.transform.localScale = new Vector3(1.6f, 0.08f, 1.6f);
+                step.transform.position = new Vector3(place.entryX, 0.06f, place.entryZ);
+                step.transform.localScale = new Vector3(2.4f, 0.08f, 1.5f);
                 RemoveCollider(step);
                 Paint(step, civic);
                 MarkTransient(step);
             }
+        }
+
+        static float StyledWallHeight(Place place)
+        {
+            if (place.id.Contains("town_hall"))
+            {
+                return 4.6f;
+            }
+
+            if (place.id.Contains("apt"))
+            {
+                return 3.6f;
+            }
+
+            if (place.id.Contains("bus"))
+            {
+                return 2.4f;
+            }
+
+            return 3.1f;
         }
 
         static Material MaterialFor(Place place, Material home, Material neighbor, Material shop, Material civic, Material park, Material water, Material busStop)
@@ -199,14 +251,18 @@ namespace LifeSimulation.World
                 var box = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 box.name = item.id;
                 box.transform.SetParent(parent, false);
-                box.transform.position = new Vector3(item.x, flat ? 0.06f : 0.45f, item.z);
                 box.transform.localScale = item.kind == "garden"
-                    ? new Vector3(2f, 0.08f, 2f)
+                    ? new Vector3(2.4f, 0.12f, 2.4f)
                     : item.kind == "crossing"
                         ? new Vector3(6f, 0.02f, 3f)
                         : item.kind == "bench"
-                            ? new Vector3(1.6f, 0.45f, 0.5f)
-                            : new Vector3(0.5f, 0.9f, 0.4f);
+                            ? new Vector3(2.4f, 0.72f, 0.9f)
+                            : item.kind == "table"
+                                ? new Vector3(1.2f, 0.78f, 1.2f)
+                                : item.kind == "board"
+                                    ? new Vector3(1.5f, 1.7f, 0.22f)
+                                    : new Vector3(0.75f, 1.2f, 0.6f);
+                box.transform.position = new Vector3(item.x, box.transform.localScale.y * 0.5f + 0.02f, item.z);
                 if (flat)
                 {
                     RemoveCollider(box);
@@ -236,8 +292,8 @@ namespace LifeSimulation.World
                     var lamp = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
                     lamp.name = prop.id;
                     lamp.transform.SetParent(parent, false);
-                    lamp.transform.position = new Vector3(x, 2f, prop.z);
-                    lamp.transform.localScale = new Vector3(0.25f, 2f, 0.25f);
+                    lamp.transform.position = new Vector3(x, 1.35f, prop.z);
+                    lamp.transform.localScale = new Vector3(0.7f, 1.35f, 0.7f);
                     RemoveCollider(lamp);
                     Paint(lamp, material);
                     MarkTransient(lamp);
@@ -270,13 +326,7 @@ namespace LifeSimulation.World
                     }
                 }
 
-                var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-                body.name = npc.id;
-                body.transform.SetParent(parent, false);
-                body.transform.position = new Vector3(home.spawnX + slot * 0.8f, 0.9f, home.spawnZ);
-                body.transform.localScale = new Vector3(0.5f, 0.9f, 0.5f);
-                RemoveCollider(body);
-                Paint(body, material);
+                var body = ChibiAvatar.Create(parent, npc.id, material, new Vector3(home.spawnX + slot * 1.3f, 0f, home.spawnZ));
                 MarkTransient(body);
             }
         }

@@ -1241,6 +1241,7 @@ GameObject:
   - component: {fileID: 1587754415}
   - component: {fileID: 1587754414}
   - component: {fileID: 1587754417}
+  - component: {fileID: 1587754418}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1303,6 +1304,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3c8a1d64e2b4f0a9c7d5e1b8a246790, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LifeSimulation.Runtime::LifeSimulation.World.WorldBlockout
+--- !u!114 &1587754418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1587754411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b8e2d1c9a7f4e60b3c4d8a1f6e09247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LifeSimulation.Runtime::LifeSimulation.Characters.ChibiAvatar
 --- !u!114 &1587754415
 MonoBehaviour:
   m_ObjectHideFlags: 0

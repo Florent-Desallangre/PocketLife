@@ -18,3 +18,4 @@
 - En marchant, la caméra se replace seule derrière le personnage. Le glisser manuel reste prioritaire.
 - Horloge de jeu : une minute réelle vaut une heure. Le HUD affiche le jour et l'heure, et les contrôles respectent la zone sûre de l'écran.
 - Plan Willow Creek enregistré et posé en volumes : quartier, centre-ville, rues, maisons, mobilier et silhouettes de PNJ.
+- Caméra reculée à 18 m. Maisons basses à toit débordant, personnages ronds, décor plus épais.
