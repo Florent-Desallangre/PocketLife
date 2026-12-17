@@ -19,6 +19,10 @@ namespace LifeSimulation.UI
             safeArea = CreateSafeArea();
             timeLabel = CreateTimeLabel(safeArea);
             ApplySafeArea();
+            if (GetComponent<HomeVisitPrompt>() == null)
+            {
+                gameObject.AddComponent<HomeVisitPrompt>();
+            }
         }
 
         void Update()

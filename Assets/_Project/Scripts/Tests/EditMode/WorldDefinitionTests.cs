@@ -28,14 +28,20 @@ namespace LifeSimulation.Tests
             var house = world.FindPlace("b_z01_player_house");
             Assert.AreEqual(920f, house.x);
             Assert.AreEqual(1020f, house.z);
-            Assert.AreEqual(1014f, house.entryZ);
-            Assert.AreEqual(1011f, house.spawnZ);
+            Assert.AreEqual(1.15f, world.coordinateConventions.characterWidth, 0.001f);
+            Assert.AreEqual(5f, house.sizeX / world.coordinateConventions.characterWidth, 0.02f);
+            Assert.AreEqual(house.z - house.sizeZ * 0.5f, house.entryZ, 0.02f);
+            Assert.AreEqual(house.entryZ - 2f, house.spawnZ, 0.02f);
 
             var cafe = world.FindPlace("b_z02_cafe");
-            Assert.AreEqual(513f, cafe.entryX);
-            Assert.AreEqual(8f, cafe.entryX - cafe.x);
+            Assert.AreEqual(cafe.x + cafe.sizeX * 0.5f, cafe.entryX, 0.02f);
+
+            var park = world.FindPlace("l_z01_park");
+            Assert.AreEqual(60f, park.sizeX);
 
             Assert.AreEqual(12, world.npcs.Length);
+            Assert.IsTrue(DoorRange.Contains(new Vector3(house.spawnX, 0f, house.spawnZ), house.entryX, house.entryZ, world.interactionRadii.door));
+            Assert.IsFalse(DoorRange.Contains(new Vector3(house.x, 0f, house.z), house.entryX, house.entryZ, world.interactionRadii.door));
         }
     }
 }

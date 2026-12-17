@@ -37,7 +37,7 @@ Dernière mise à jour : 17 décembre 2026.
 - Caméra Cinemachine : distance 18 m, pitch 32–55°, FOV 40°. En marchant, elle se replace derrière le personnage.
 - Contrôles : clavier/souris via Input System, joystick virtuel en bas à gauche, zone de regard à droite, bouton Courir.
 - Horloge : une minute réelle = une heure de jeu. Le quartier commence au jour 1, 08:00, affiché en haut à gauche.
-- Monde Willow Creek : le plan est dans `Assets/_Project/Resources/World/world_definition.json`. Au Play, les deux zones (résidentiel 800–1200, centre-ville 400–800) apparaissent en volumes. Le joueur apparaît devant sa maison, au point (920, 1011).
+- Monde Willow Creek : le plan est dans `Assets/_Project/Resources/World/world_definition.json`. Au Play, les deux zones (résidentiel 800–1200, centre-ville 400–800) apparaissent en volumes. Le joueur apparaît devant sa maison, au point (920, 1015.53). La maison fait 5,75 m de large, cinq largeurs de personnage. Le bouton Entrer (touche E) ouvre une pièce ; Sortir ramène devant la porte.
 - Pour essayer : ouvrir le projet et lancer la scène Bootstrap.
 
 ## Vérifié
@@ -55,7 +55,7 @@ Dernière mise à jour : 17 décembre 2026.
 
 - Aucun build Android n'est encore produit. Aucun téléphone n'est branché, l'éditeur occupe le projet, et le disque n'a plus qu'environ 14 Go de libre.
 - La caméra et le tactile n'ont pas été jugés sur un appareil.
-- Pas encore de NavMesh, d'intérieurs ni de passage entre scènes. Les deux zones sont dans Neighborhood.
+- Pas encore de NavMesh ni de passage entre scènes. Les deux zones sont dans Neighborhood. Seule la maison du joueur a un intérieur, une pièce unique. Les autres portes affichent Fermé.
 
 ## Prochaine étape
 

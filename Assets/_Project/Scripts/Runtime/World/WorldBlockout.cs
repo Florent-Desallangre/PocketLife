@@ -71,6 +71,7 @@ namespace LifeSimulation.World
 
             BuildRoads(root.transform, world.links, primary, secondary, path);
             BuildNpcs(root.transform, world, person);
+            BuildHomeInterior(root.transform, civic);
             if (Application.isPlaying)
             {
                 PlacePlayer(world);
@@ -329,6 +330,64 @@ namespace LifeSimulation.World
                 var body = ChibiAvatar.Create(parent, npc.id, material, new Vector3(home.spawnX + slot * 1.3f, 0f, home.spawnZ));
                 MarkTransient(body);
             }
+        }
+
+        static void BuildHomeInterior(Transform parent, Material doorMaterial)
+        {
+            var home = new GameObject("PlayerHome");
+            home.transform.SetParent(parent, false);
+            MarkTransient(home);
+
+            var floorMaterial = MaterialOf(new Color(0.62f, 0.45f, 0.28f));
+            var wallMaterial = MaterialOf(new Color(0.94f, 0.9f, 0.82f));
+            var bedMaterial = MaterialOf(new Color(0.45f, 0.55f, 0.72f));
+            const float x = PlayerHome.InteriorX;
+            const float z = PlayerHome.InteriorZ;
+            const float halfX = 3.2f;
+            const float halfZ = PlayerHome.HalfDepth;
+            const float thickness = 0.3f;
+            const float height = 3.1f;
+
+            var floor = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            floor.name = "PlayerHomeFloor";
+            floor.transform.SetParent(home.transform, false);
+            floor.transform.position = new Vector3(x, 0.04f, z);
+            floor.transform.localScale = new Vector3(halfX * 2f, 0.08f, halfZ * 2f);
+            Paint(floor, floorMaterial);
+            MarkTransient(floor);
+
+            SolidBox(home.transform, "PlayerHomeWallNorth", new Vector3(x, height * 0.5f, z + halfZ), new Vector3(halfX * 2f + thickness, height, thickness), wallMaterial);
+            SolidBox(home.transform, "PlayerHomeWallEast", new Vector3(x + halfX, height * 0.5f, z), new Vector3(thickness, height, halfZ * 2f), wallMaterial);
+            SolidBox(home.transform, "PlayerHomeWallWest", new Vector3(x - halfX, height * 0.5f, z), new Vector3(thickness, height, halfZ * 2f), wallMaterial);
+            SolidBox(home.transform, "PlayerHomeWallSouth", new Vector3(x, height * 0.5f, z - halfZ), new Vector3(halfX * 2f + thickness, height, thickness), wallMaterial);
+
+            var door = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            door.name = "PlayerHomeExit";
+            door.transform.SetParent(home.transform, false);
+            door.transform.position = new Vector3(x, 1.05f, z - halfZ + 0.28f);
+            door.transform.localScale = new Vector3(1.4f, 2.05f, 0.12f);
+            RemoveCollider(door);
+            Paint(door, doorMaterial);
+            MarkTransient(door);
+
+            var bed = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            bed.name = "PlayerHomeBed";
+            bed.transform.SetParent(home.transform, false);
+            bed.transform.position = new Vector3(x, 0.4f, z + 1.3f);
+            bed.transform.localScale = new Vector3(1.8f, 0.55f, 2f);
+            Paint(bed, bedMaterial);
+            MarkTransient(bed);
+        }
+
+        static void SolidBox(Transform parent, string objectName, Vector3 position, Vector3 scale, Material material)
+        {
+            var box = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            box.name = objectName;
+            box.transform.SetParent(parent, false);
+            box.transform.position = position;
+            box.transform.localScale = scale;
+            Paint(box, material);
+            MarkTransient(box);
         }
 
         void PlacePlayer(WorldDefinition world)

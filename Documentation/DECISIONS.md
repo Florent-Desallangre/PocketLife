@@ -83,6 +83,14 @@ L'éditeur a résolu deux paquets intégrés au-dessus des versions du modèle :
 - Le modèle de projet enregistrait `m_LastMaterialVersion: 9`. L'URP intégré à Unity 6000.3 a dix étapes de mise à niveau, donc l'éditeur affiche la fenêtre « URP Material upgrade » à l'ouverture.
 - L'étape 10 ne concerne que l'émission. Les matériaux du quartier ont le drapeau « emission noire », donc leur fichier ne change pas. Seul `ProjectSettings/URPProjectSettings.asset` passe à la version 10, ce qui empêche la fenêtre de revenir.
 
+## 2026-12-17 — Emprises au gabarit du personnage
+
+- Le personnage mesure 1,15 m de large. La maison du joueur fait 5,75 m, soit cinq largeurs de personnage, le rapport visé pour une maison d'Animal Crossing.
+- Le même coefficient (5,75 / 14) s'applique à tous les bâtiments, à la fontaine et aux abris bus. La mairie, deux fois plus large qu'une maison dans le plan, reste deux fois plus large : 11,5 m.
+- Les centres ne bougent pas. La porte est recalculée au milieu de la façade, et le point d'apparition est à 2 m devant cette porte. La boîte aux lettres est à une largeur de personnage à l'est de la porte. Les jardins sont juste à l'est de la maison.
+- Les routes, le parc (60 × 50 m), la place et l'aire de jeux gardent leur taille.
+- La maison du joueur s'ouvre : un bouton Entrer (ou la touche E) à moins de 2,2 m de la porte emmène dans une pièce au nord de la carte, avec un lit et une porte Sortir. Les autres bâtiments qui ont une entrée affichent Fermé.
+
 ## 2026-12-17 — Cadrage façon Animal Crossing
 
 - La caméra du bloc était à 5 m et presque à hauteur d'homme. Elle passe à 18 m, avec un pitch de 42° et un champ de 40°, pour montrer la maison et la rue. Elle ne se rapproche pas en dessous de 12 m.

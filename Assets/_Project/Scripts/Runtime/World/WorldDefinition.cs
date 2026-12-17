@@ -93,6 +93,8 @@ namespace LifeSimulation.World
         public string rotationUnit;
         public string zeroDegreeFacing;
         public string positiveYawTurnsFacadeToward;
+        public float characterWidth;
+        public float playerHouseCharacterWidths;
     }
 
     [Serializable]
